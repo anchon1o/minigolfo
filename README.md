@@ -2,6 +2,8 @@
 
 Xogo web de golf en pixel art no que tamén se pode mover o burato. De 1 a 4 xogadores nun só móbil. En galego, catalán, éuscaro e castelán.
 
+**Xogar:** https://minigolfo.vercel.app
+
 by ancho
 
 ## Como se xoga
