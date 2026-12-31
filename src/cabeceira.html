@@ -16,7 +16,7 @@ body{font:400 21px/1.05 J10,ui-monospace,monospace;color:var(--ink);user-select:
 #c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
 canvas{image-rendering:pixelated}
 button,input{font:400 22px/1 J10,ui-monospace,monospace;color:var(--ink);border:0;border-radius:0;min-height:44px}
-button,.p,#tim,#fx,#tip span,.goal,.r input,#help li,.sheet,.sc div{border:3px solid transparent;border-image:var(--f) 45 fill/15px stretch;background:linear-gradient(var(--b),var(--b)) center/calc(100% - 14px) calc(100% - 14px) no-repeat}
+button,.p,#tim,#fx,#tip span,.goal,.r input,#kN,#help li,.sheet,.sc div{border:3px solid transparent;border-image:var(--f) 45 fill/15px stretch;background:linear-gradient(var(--b),var(--b)) center/calc(100% - 14px) calc(100% - 14px) no-repeat}
 button{--f:var(--fb);--b:#fff2d0;padding:4px 10px 8px;cursor:pointer}
 button:active{--f:var(--fbp);padding-top:8px;padding-bottom:4px}
 button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:0}
@@ -80,6 +80,11 @@ h1{margin:2px 0 0;pointer-events:none!important}h1 canvas{width:min(84vw,396px,5
 #cP{font-size:18px;text-align:center;max-width:380px;text-wrap:balance;color:#d8c8f0}#cen{gap:8px}
 #dD{font-size:22px;color:var(--sun);margin-top:-6px}#dL{display:grid;gap:5px;width:100%;max-width:400px}#dL div{border:3px solid transparent;border-image:var(--fl) 45 fill/15px stretch;color:var(--ink);display:flex;align-items:center;gap:9px;font-size:24px;padding:7px 10px 9px}#dL canvas{width:40px;height:32px}#dL span{flex:1}#dL s{display:flex;gap:1px;text-decoration:none}#dL em{font-style:normal;font-size:19px;color:#7a5a3c}#dL b{font-weight:400;font-size:32px;min-width:26px;text-align:right}#dS{font-size:22px;text-align:center;max-width:380px;text-wrap:balance}#dR{font-size:19px;color:#d8c8f0;text-align:center}
 .p.sol{max-width:none}.p.sol q{quotes:none;color:#ffd040;font-size:22px}.clubs .com span{font-size:16px;white-space:nowrap}.p.sol b{font-size:22px}.p.sol u{margin-top:4px}.p.sol .es{margin:0;gap:3px}.p.sol .es em{background:var(--cream);color:var(--ink);box-shadow:none;width:auto;height:auto;padding:0 5px 2px;margin:0;font-style:normal;font-size:19px;line-height:17px}.sc p.bes{display:flex;justify-content:center;gap:8px;margin:4px 0 8px}.sheet .sc p{font-size:24px!important}
+.tdr{display:flex;gap:6px}#rkb{--f:var(--fy);--b:#ffd040}#rkb:active{--f:var(--fyp)}
+#rkg{background:var(--night);color:var(--cream)}#rkg h2{color:var(--sun)}#kX{display:grid;grid-template-columns:1fr 1fr 2.300fr;gap:5px;width:100%;max-width:400px}#kX button{--f:var(--fo);--b:#443a70;color:#fff;font-size:20px;line-height:.9;padding:3px 2px 6px;display:flex;gap:6px;align-items:center;justify-content:center;min-height:44px}#kX button.on{--f:var(--fsel);--b:#fff2d0;color:var(--ink)}#kX svg{flex:none}
+#kP{font-size:18px;line-height:1;text-align:center;max-width:390px;text-wrap:balance;color:#d8c8f0}#kF{display:flex;gap:6px;width:100%;max-width:400px;margin:0}#kF input{flex:1;min-width:0;padding:0 12px;--f:var(--fd);--b:#1c1438;color:#fff}#kF input::placeholder{color:#c8bce8}#kF button{font-size:20px}
+#kL{flex:1;min-height:0;overflow-y:auto;width:100%;max-width:400px;display:grid;gap:3px;align-content:start}#kL div{border:3px solid transparent;border-image:var(--fl) 45 fill/15px stretch;color:var(--ink);display:flex;align-items:center;gap:8px;font-size:23px;padding:5px 10px 7px}#kL .eu{border-image-source:var(--fsel)}#kL .av{border:0;color:#d8c8f0;padding:26px 14px;text-align:center}#kL u{text-decoration:none;color:var(--coral2);min-width:30px}#kL span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#kL .av span{white-space:normal}#kL s{text-decoration:none;display:flex;gap:2px}#kL em{font-style:normal;font-size:19px;line-height:19px;width:19px;text-align:center;background:#fff6dc}#kL em.g{background:var(--sun)}#kL em.z{opacity:.5}#kL b{font-weight:400;font-size:29px;line-height:.8;min-width:28px;text-align:right;display:flex;gap:4px;justify-content:flex-end;align-items:center}
+.sheet .sc p.lg{display:flex;align-items:center;gap:10px;font-size:20px!important;text-align:left;line-height:1;padding:4px 6px}.sc p.lg canvas{width:42px;height:42px;image-rendering:pixelated;flex:none}#dB button{font-size:22px;padding-left:4px;padding-right:4px}
 </style>
 </head>
 <body>
@@ -88,7 +93,7 @@ h1{margin:2px 0 0;pointer-events:none!important}h1 canvas{width:min(84vw,396px,5
 <div id="tip" hidden><span></span></div>
 <div id="btns" hidden></div>
 <div class="ov" id="menu">
-  <div class="top"><div class="flag"><button id="fb" aria-label="Idioma"></button><div id="fl" hidden></div></div><button class="i" id="snd" aria-label="Son"></button></div>
+  <div class="top"><div class="flag"><button id="fb" aria-label="Idioma"></button><div id="fl" hidden></div></div><div class="tdr"><button class="i" id="rkb" aria-label="Ranking"></button><button class="i" id="snd" aria-label="Son"></button></div></div>
   <h1 id="lg" aria-label="Minigolfo"></h1><div style="flex:1"></div>
   <div class="goal" data-t="goal"></div>
   <div class="bts"><button class="a" id="bPlay" data-t="play"></button><button id="bHelp" data-t="how"></button></div><div class="mds"><button id="bCen"></button><button id="bDia"></button></div><div class="by">by ancho</div>
@@ -96,6 +101,7 @@ h1{margin:2px 0 0;pointer-events:none!important}h1 canvas{width:min(84vw,396px,5
 <div class="ov" id="setup" hidden><h2 data-t="who"></h2><div id="rows" style="display:contents"></div><div id="uni"></div><div class="seg" id="seg"></div><div class="two"><button id="bBack" data-t="back"></button><button class="a" id="bGo" data-t="go"></button></div></div>
 <div class="ov" id="cen" hidden><div class="ct"><h2 id="cT"></h2><div id="cS"></div></div><div id="cW"></div><div id="cN"></div><div id="cG"></div><div id="cP"></div><button id="bCb"></button></div>
 <div class="ov" id="dia" hidden><h2 id="dT"></h2><div id="dD"></div><div id="dL"></div><div id="dS"></div><div id="dR"></div><div class="two" id="dB"></div></div>
+<div class="ov" id="rkg" hidden><h2 id="kT"></h2><div id="kX"></div><div id="kP"></div><form id="kF" hidden><input id="kN" maxlength="16" autocomplete="nickname"><button class="a" id="kO"></button></form><div id="kL"></div><div class="two" id="kB"></div></div>
 <div class="ov" id="help" hidden><h2 data-t="how"></h2><ul id="hl"></ul><button id="bBack2" data-t="back"></button></div>
 <div class="ov" id="rank" hidden><h2 id="rT"></h2><div id="rP"></div><div id="rL"></div><div id="rE" hidden></div><div id="rC"></div><div id="rW"></div><div class="two" id="rB"></div></div>
 <div class="ov" id="end" hidden><div class="sheet"><h2 id="eT"></h2><div class="sc" id="eS"></div><div class="two" id="eB"></div></div></div>

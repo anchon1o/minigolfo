@@ -5,7 +5,8 @@ const D=JSON.parse(le('data/campos.json')),J=JSON.stringify,mete=(s,a,b)=>{if(s.
 let s=le('src/xogo.js');
 s=mete(s,'/*DATOS:mapas*/[]',J(D.mapas.map(q=>q.slice(0,5))));
 s=mete(s,'/*DATOS:cen*/[]',J(D.cen));s=mete(s,'/*DATOS:dia*/[]',J(D.dia));
-s=mete(s,'/*MUNDOS*/',le('src/mundos.js'));s=mete(s,'/*SOLO*/',le('src/solo.js'));
+s=mete(s,'/*MUNDOS*/',le('src/mundos.js'));s=mete(s,'/*SOLO*/',le('src/solo.js'));s=mete(s,'/*RANKING*/',le('src/ranking.js'));
 new Function(s); // se hai un erro de sintaxe, para aquí
 fs.writeFileSync(path.join(R,'index.html'),le('src/cabeceira.html')+s+le('src/peche.html'));
+fs.writeFileSync(path.join(R,'ranking.html'),mete(le('src/ranking.html'),'/*LETRA*/',le('src/cabeceira.html').match(/@font-face\{[^}]*\}/)[0]));
 console.log('index.html listo:',D.mapas.length,'campos xerados,',D.cen.length,'niveis e',D.dia.length/3,'días');

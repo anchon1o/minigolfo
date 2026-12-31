@@ -26,6 +26,8 @@ Modos: partida de 3, 6 ou 9 campos (con persoas ou coa máquina), 200 mapas en 8
 | `src/mundos.js` | Mundos do 5 ao 8 e a súa decoración |
 | `src/solo.js` | 200 mapas e reto do día |
 | `src/cabeceira.html`, `src/peche.html` | HTML, estilos e tipografía (Jersey 10) |
+| `src/ranking.js` | Burato nun golpe (festa, bóla dourada) e pantalla de rankings |
+| `src/ranking.html` | Páxina solta do ranking (constrúese en `ranking.html`) |
 | `data/campos.json` | Campos e pares: `mapas` (partida), `cen` (200 mapas) e `dia` (3 por día) |
 | `tools/construir.js` | Xunta todo en `index.html` |
 | `tools/calcular-par.js` | Xoga os campos cunha máquina e recalcula o par |
@@ -39,6 +41,12 @@ Cada campo é `[semente, mundo, contorno, peza, mestura, forza da fuxida, carta 
 3. Constrúe: `node tools/construir.js`.
 
 Non fai falta instalar nada máis ca Node.js. A tipografía Jersey 10 é libre (SIL Open Font License).
+
+## Rankings
+
+En Supabase `xogos`: táboas `mgf_reto` (reto do día) e `mgf_ases` (buratos nun golpe dos 200 mapas e do reto), só accesibles coas funcións `mgf_garda` e `mgf_ranking`. O reto ordénase por menos golpes, máis buratos nun golpe e quen chegou antes. O nome é o do carné de Cagando ou un alcume.
+
+Un burato nun golpe é meter a bóla no primeiro tiro. O primeiro dá a bóla dourada para os 200 mapas e o reto.
 
 ## Publicación
 
