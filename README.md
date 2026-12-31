@@ -1,0 +1,43 @@
+# Minigolfo
+
+Xogo web de golf en pixel art no que tamén se pode mover o burato. De 1 a 4 xogadores nun só móbil. En galego, catalán, éuscaro e castelán.
+
+by ancho
+
+## Como se xoga
+
+- Cada rolda, todo o mundo planea en segredo unha soa cousa: tirar a bóla (madeira, ferro ou putt) ou gastar un comodín para empurrar o burato. Despois móvese todo á vez.
+- Se varios empurran o burato, os empurróns súmanse; en sentido contrario, anúlanse.
+- **Puntos:** 3 para a primeira bóla en entrar e 2 para as demais da mesma rolda. Se só entra unha, ou ningunha, a máis preta leva 1.
+- **Roubo:** 1 punto se o teu empurrón impide que entre unha bóla que ía entrar.
+- **Burato nervioso:** treme cando alguén que xa planeou o vai mover, pero ás veces é unha falsa alarma.
+- **Empate:** gaña quen metese máis bólas e, despois, quen entrase máis veces a primeira.
+
+Modos: partida de 3, 6 ou 9 campos (con persoas ou coa máquina), 200 mapas en 8 mundos e reto do día.
+
+## Ficheiros
+
+| Onde | Que hai |
+|---|---|
+| `index.html` | O xogo completo, xa construído. **Non se edita a man.** |
+| `src/xogo.js` | Física, xerador de campos, máquina, debuxo, sons, textos e pantallas |
+| `src/mundos.js` | Mundos do 5 ao 8 e a súa decoración |
+| `src/solo.js` | 200 mapas e reto do día |
+| `src/cabeceira.html`, `src/peche.html` | HTML, estilos e tipografía (Jersey 10) |
+| `data/campos.json` | Campos e pares: `mapas` (partida), `cen` (200 mapas) e `dia` (3 por día) |
+| `tools/construir.js` | Xunta todo en `index.html` |
+| `tools/calcular-par.js` | Xoga os campos cunha máquina e recalcula o par |
+
+Cada campo é `[semente, mundo, contorno, peza, mestura, forza da fuxida, carta (-1 = ningunha), par]`.
+
+## Cambiar algo
+
+1. Edita os ficheiros de `src/`.
+2. Se tocaches a física ou o xerador de campos, recalcula os pares: `node tools/calcular-par.js cen`. Para o reto do día, indica desde que campo, para non cambiar os días xa xogados: `node tools/calcular-par.js dia 30`. O día 1 é o 31-12-2026.
+3. Constrúe: `node tools/construir.js`.
+
+Non fai falta instalar nada máis ca Node.js. A tipografía Jersey 10 é libre (SIL Open Font License).
+
+## Publicación
+
+É unha páxina estática: en Vercel, importa o repositorio sen framework e sen orde de construción. As partidas e as estrelas gárdanse só no navegador de cada persoa.
