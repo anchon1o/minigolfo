@@ -42,4 +42,4 @@ Non fai falta instalar nada máis ca Node.js. A tipografía Jersey 10 é libre (
 
 ## Publicación
 
-É unha páxina estática: en Vercel, importa o repositorio sen framework e sen orde de construción. As partidas e as estrelas gárdanse só no navegador de cada persoa.
+É unha páxina estática: en Vercel, importa o repositorio sen framework e sen orde de construción. As estrelas e o reto gárdanse no navegador e, se se entra co carné de Cagando (`carne-xogo.js`, cárgase desde cagar.vercel.app), tamén no carné. Minigolfo está dado de alta en `cag_apps` (Supabase `xogos`).
