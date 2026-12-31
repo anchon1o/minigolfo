@@ -1,5 +1,5 @@
 /* ---- universos novos (4 xeo, 5 mar, 6 concerto, 7 ánimas): cada un dá o seu fóra, chan, muro, pedra e ponte ---- */
-const NOTAS=[262,294,330,392,440,523,587,659,784];
+const NOTAS=[294,330,392,440,494,587,659,784,880];
 Object.assign(DECO,{
  pinguin:[['...kkk...','..kkkkk..','..kwkwk..','..kwywk..','.kkwwwkk.','kkwwwwwkk','kkwwwwwkk','k.wwwww.k','..wwwww..','..yy.yy..'],{k:'#2a2c48',w:'#ffffff',y:'#ffa030'}],
  foca:[['.....ggg..','....ggkgg.','....gggggk','g..ggggg..','gggggggg..','.gggggggg.','..ggggg.gg'],{g:'#8c9cc0',k:'#2a2c48'}],
