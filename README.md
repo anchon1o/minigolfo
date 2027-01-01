@@ -42,6 +42,8 @@ Cada campo é `[semente, mundo, contorno, peza, mestura, forza da fuxida, carta 
 
 1. Edita os ficheiros de `src/`.
 2. Se tocaches a física ou o xerador de campos, recalcula os pares: `node tools/calcular-par.js cen`. Para o reto do día, indica desde que campo, para non cambiar os días xa xogados: `node tools/calcular-par.js dia 30`. Ao rematar, `node tools/calcular-par.js xuntar` pásao todo a `data/campos.json`. O día 1 é o 31-12-2026.
+
+Se só cambia a física (non os trazados): `REPAR=1 node tools/calcular-par.js cen` volve medir os pares sen tocar os campos.
 3. Constrúe: `node tools/construir.js`.
 
 Non fai falta instalar nada máis ca Node.js. A tipografía Jersey 10 é libre (SIL Open Font License).

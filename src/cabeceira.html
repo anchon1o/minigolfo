@@ -42,6 +42,8 @@ h2{font-weight:400;margin:0;line-height:1;text-align:center;font-size:34px}
 .clubs .com{--f:var(--fv);--b:#6a34a8}.clubs .on,.clubs .com.on{--f:var(--g);--b:var(--gb)}.clubs .no{opacity:.45}
 .q{position:fixed;right:9px;top:64px;font-size:28px}
 #tip{position:fixed;left:0;right:0;bottom:96px;text-align:center;pointer-events:none;padding:0 12px}#tip span{display:inline-block;--f:var(--fd);--b:#1c1438;color:#fff;padding:8px 14px 10px;font-size:21px;line-height:1;max-width:420px}
+#ef{position:fixed;right:20px;bottom:102px;width:66px;height:66px;image-rendering:pixelated;touch-action:none;cursor:pointer}
+body:has(#btns:not([hidden]) #ef) #tip{padding-right:92px}
 @media(max-width:350px){.clubs button{width:52px;font-size:16px}.act{width:74px;font-size:24px}}
 #menu{justify-content:space-between;pointer-events:none}#menu>*{pointer-events:auto}
 .top{width:100%;max-width:520px;display:flex;justify-content:space-between}
