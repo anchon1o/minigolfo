@@ -24,6 +24,8 @@ Modos: partida de 3, 6 ou 9 campos (con persoas ou coa máquina), 200 mapas en 8
 | `index.html` | O xogo completo, xa construído. **Non se edita a man.** |
 | `src/xogo.js` | Física, xerador de campos, máquina, debuxo, sons, textos e pantallas |
 | `src/mundos.js` | Mundos do 5 ao 8 e a súa decoración |
+| `src/campos.js` | Trazados: camiño da saída ao burato e obstáculos completos que cortan o paso |
+| `src/pezas.js` | Debuxo das pezas con tema de cada mundo e das pasarelas |
 | `src/solo.js` | 200 mapas e reto do día |
 | `src/musica.js`, `musica/*.mp3` | Música de fondo: tres cancións por mundo (`0`, `0b`, `0c`… ata `7c`) e `M` para o menú |
 | `tools/musica/` | Partituras (`temas.js`) e gravación (`gravar.py`: fluidsynth, ffmpeg e o banco FluidR3_GM, licenza MIT) |
@@ -39,7 +41,7 @@ Cada campo é `[semente, mundo, contorno, peza, mestura, forza da fuxida, carta 
 ## Cambiar algo
 
 1. Edita os ficheiros de `src/`.
-2. Se tocaches a física ou o xerador de campos, recalcula os pares: `node tools/calcular-par.js cen`. Para o reto do día, indica desde que campo, para non cambiar os días xa xogados: `node tools/calcular-par.js dia 30`. O día 1 é o 31-12-2026.
+2. Se tocaches a física ou o xerador de campos, recalcula os pares: `node tools/calcular-par.js cen`. Para o reto do día, indica desde que campo, para non cambiar os días xa xogados: `node tools/calcular-par.js dia 30`. Ao rematar, `node tools/calcular-par.js xuntar` pásao todo a `data/campos.json`. O día 1 é o 31-12-2026.
 3. Constrúe: `node tools/construir.js`.
 
 Non fai falta instalar nada máis ca Node.js. A tipografía Jersey 10 é libre (SIL Open Font License).
