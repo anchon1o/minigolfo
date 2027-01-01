@@ -9,9 +9,10 @@ R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..');SF='/usr/sh
 T=json.loads(subprocess.check_output(['node',os.path.join(R,'tools/musica/temas.js')]))
 # instrumento: (programa GM, volume, oitavas)
 IN=dict(vibra=(11,112,0),frauta=(73,96,0),nylon=(24,74,0),acordeon=(21,92,0),pan=(114,104,0),marimba=(12,118,0),uke=(24,66,12),twang=(27,124,0),jazz=(26,124,0),celesta=(8,127,0),piano=(0,92,0),harpa=(46,92,0),
+ oboe=(68,92,0),doce=(74,100,0),trompeta=(56,84,0),metais=(61,52,0),cadrada=(80,58,0),serra=(81,46,0),cadr2=(80,34,0),baixo8=(38,62,0),
  clave=(6,96,0),coro=(52,62,0),corda=(48,78,0),pizz=(45,92,0),contra=(32,108,0),almofada=(89,54,0))
-MEL={'vibra','frauta','acordeon','pan','twang','celesta','piano','clave','coro','corda'}
-BAT=dict(kik=(36,62),shk=(82,58),esc=(42,40),rim=(37,58),cog=(75,46),oso=(75,40),bon=(60,64),con=(64,70),cas=(83,54))
+MEL={'vibra','frauta','acordeon','pan','twang','celesta','piano','clave','coro','corda','oboe','doce','trompeta','cadrada','serra'}
+BAT=dict(kik=(36,62),shk=(82,58),esc=(42,40),rim=(37,58),cog=(75,46),oso=(75,40),bon=(60,64),con=(64,70),cas=(83,54),caixa=(38,46),pand=(54,50),tam=(41,58),pal=(39,46))
 def var(n):
     b=[n&127];n>>=7
     while n:b.append(n&127|128);n>>=7

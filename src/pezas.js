@@ -13,7 +13,9 @@ function arco(q,w,z0,z1,th,ollos,P){const[a,b]=q,l=hyp(b[0]-a[0],b[1]-a[1]),u=[(
    (x,y,k,h)=>{const[s,v]=sv_(x,y),t=ve?v:s,T=ve?w:l/2,c=ve?0:l/2;if(k>h-3)return k>h-2&&bar(v)?C[3]:C[5];if(z0<5)return C[5];const pe=ve?Math.abs(Math.abs(t)-T)<5:[0,.34,.66,1].some(f=>Math.abs(s-f*l)<3.5);return pe?(k>h-5?C[2]:C[5]):'#160e20'});
    if(ollos){const X=(a[0]+b[0])/2,Y=(a[1]+b[1])/2,d=ve?Math.max(a[1],b[1]):Y+w*.96;const pts=ve?[[X,d]]:[[X-l*.17,Y+u[1]*-l*.17*Math.sign(u[0]||1)+w],[X+l*.17,Y+u[1]*l*.17*Math.sign(u[0]||1)+w]];if(ve||Math.abs(u[1])<.1)for(const[i,j]of pts){const x=Ai(i),y=Ai(j);g.r(x-3,y-4,2,2,'#ffffff');g.r(x+1,y-4,2,2,'#ffffff');g.set(x-2,y-3,'#160e20');g.set(x+2,y-3,'#160e20')}}})}
 /* ---- o grande do centro de cada mundo: observatorio, torta, faro, volcán, iglú, escafandro, bombo e cripta ---- */
+const MOL=[];
 function moleP(x,y,r,th){const a=circ(x,y,r),X=A(x),Y=A(y),R=r/PX,D=(i,j)=>hyp(i+.5-X,j+.5-Y)/R,an=(i,j)=>Math.atan2(j+.5-Y,i+.5-X),luz=(i,j,c)=>{const q=(i-X)/R*.7+(j-Y)/R*.7;return q<-.4?mixH(c,'#ffffff',.3):q>.45?mixH(c,OL,.18):c},lado=(i,c)=>{const q=(i-X)/R;return q<-.55?mixH(c,'#ffffff',.18):q>.45?mixH(c,OL,.28):c},dome=d=>Math.sqrt(Math.max(0,1-d*d));
+ if(th>7){const Q=MOL[th-8],c=(i,j)=>{const u=(i+.5-X)/R,v=(j+.5-Y)/R;return{u,v,d:hyp(u,v),a:an(i,j),x:i+.5-X,luz:q=>luz(i,j,q),lado:q=>lado(i,q)}};const a=Q.cadrada?area([x-r,y-r,x+r,y+r],(X,Y)=>Math.max(Math.abs(X-x),Math.abs(Y-y))<r*.9):circ(x,y,r);return peza(a,Q.h+4,g=>ergue(g,a,(i,j)=>Q.z(i,j,c(i,j)),(i,j,h)=>Q.t(i,j,h,c(i,j)),(i,j,k,h)=>Q.s(i,j,k,h,c(i,j))))}
  const F=[
   // observatorio
   {h:26,z:(i,j)=>{const d=D(i,j);return d>.86?4:8+dome(d/.9)*6},t:(i,j)=>{const d=D(i,j);return d>.86?luz(i,j,'#9094b8'):Math.abs(i+.5-X-2)<1.6&&j<Y+4?(Math.abs(i+.5-X-2)<.8?'#21152f':'#5c6088'):luz(i,j,'#f0f0fc')},s:(i,j,k)=>k<5?lado(i,'#6c7098'):k===7?'#f0a050':Math.abs(i-X+3)<2&&k<12?'#3f8cf0':lado(i,'#d4d6ea')},

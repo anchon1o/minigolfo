@@ -5,7 +5,7 @@ const MUSD=/*DATOS:musica*/{};
 /* reprodución: un tema cada vez, con fundido ao cambiar. Só despois do primeiro toque (os móbiles non deixan antes) */
 let musT=null,musN=null,musOK=0,musF=0;const musC={},MUSV=.34;
 // cada mundo ten tres cancións (1, 1b, 1c): tócalle a seguinte en cada campo ou nivel novo, e tamén se unha xa deu dúas voltas. Repetir un nivel non a cambia
-const musI=Array.from({length:8},()=>Math.random()*3|0);let musS=null;
+const musI=Array.from({length:NW},()=>Math.random()*3|0);let musS=null;
 const musQ=()=>{if(!musOK||!sv.snd||sv.mus===0||document.hidden)return null;if(demo)return'M';const th=S.M.th,s=SOL?SOL.def[0]:seq[fi];if(s!==musS){if(musS!==null)musI[th]++;musS=s}
  if(musN&&musT!=='M'&&!lento()&&AC.currentTime-musN.t>MUSD[musT]*2-1){musI[th]++;musN.t=1e9}return th+['','b','c'][musI[th]%3]};
 function musPara(d=.5){if(!musN)return;const{s,g}=musN,n=AC.currentTime;g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(0,n+d);s.stop(n+d+.05);musN=null}

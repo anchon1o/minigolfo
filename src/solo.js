@@ -1,7 +1,7 @@
 /* ---------- modos dun xogador: 100 mapas e reto do día ----------
    Campo = [semente,mundo,contorno,peza,mestura,forza da fuxida,carta(-1 ningunha),par]. Todos xogados antes por unha máquina para saber que se poden acabar. */
 let SOL=null,cw=-1;
-const TS={sg:['Seguinte','Següent','Hurrengoa','Siguiente'],res:['Ver resultado','Veure el resultat','Emaitza ikusi','Ver resultado'],cen:['200 mapas','200 mapes','200 mapa','200 mapas'],dia:['Reto do día','Repte del dia','Eguneko erronka','Reto del día'],niv:['Nivel','Nivell','Maila','Nivel'],gol:['Golpe','Cop','Kolpea','Golpe'],
+const TS={sg:['Seguinte','Següent','Hurrengoa','Siguiente'],res:['Ver resultado','Veure el resultat','Emaitza ikusi','Ver resultado'],cen:['300 mapas','300 mapes','300 mapa','300 mapas'],dia:['Reto do día','Repte del dia','Eguneko erronka','Reto del día'],niv:['Nivel','Nivell','Maila','Nivel'],gol:['Golpe','Cop','Kolpea','Golpe'],
  str:[n=>n+(n===1?' golpe':' golpes'),n=>n+(n===1?' cop':' cops'),n=>n===1?'Kolpe 1':n+' kolpe',n=>n+(n===1?' golpe':' golpes')],
  st:['Escapouche…','S’ha escapat…','Ihes egin dizu…','¡Escapado!'],r1:['Á primeira!','A la primera!','Lehenengoan!','¡A la primera!'],r3:['Par!','Par!','Par!','¡Par!'],r3b:['Baixo par!','Sota par!','Paren azpitik!','¡Bajo par!'],r2:['Ben metida!','Ben ficada!','Ondo sartuta!','¡Bien metida!'],r0:['Por fin!','Per fi!','Azkenean!','¡Por fin!'],
  rep:['Repetir','Repetir','Errepikatu','Repetir'],map:['Niveis','Nivells','Mailak','Niveles'],
@@ -22,7 +22,7 @@ const diaGo=()=>{const d=diaS();if(d.r.length>2)return diaV();soloGo({m:'dia',i:
 const solT=()=>SOL.m==='cen'?u('niv')+' '+(SOL.i+1):t('field')+' '+(SOL.i+1)+'/3';
 // tras cada golpe do reto gárdase a conta: pechar a páxina non borra golpes
 function solPre(){if(SOL.m==='dia'){diaS().g=rol;save()}}
-// nos 200 mapas a fuxida cambia en cada intento (non se pode aprender de memoria); no reto é a mesma para todos
+// nos 300 mapas a fuxida cambia en cada intento (non se pode aprender de memoria); no reto é a mesma para todos
 function solEsc(){SOL.e=null;if(!SOL.g)return;const q=escapa(S,SOL.g,SOL.m==='cen'?Math.random:escR(SOL.def[0],rol));SOL.e=q;const k='fux';if(!sv.aFu3){sv.aFu3=1;save();setTimeout(()=>SOL&&ph==='plan'&&tip(u(k),8),350)}}
 const solV=a=>{const v=SOL&&SOL.e?SOL.e.v:[0,0],q=a===undefined?[0,0]:sum([{a}]);return[v[0]+q[0],v[1]+q[1]]};
 const COFU=['','#8ce86c','#ffd040','#ff6a48'];
@@ -32,13 +32,13 @@ function escD(){if(!SOL||!SOL.e||!(ph==='plan'||ph==='swing'||ph==='wait'))retur
   const w=(tm*(1.2+n*1.1))%(n+1.2);for(let i=0;i<n;i++)pun(40+i*27+Math.sin(tm*(3+n*2))*2,w>i&&w<i+.45)}
 function solHud(){const d=document.createElement('div');d.className='p sol';d.innerHTML=`<b><span></span><q>${u('gol')} ${Math.min(rol,ROLDAS)} · ${u('par')} ${SOL.par}</q></b><u><s class="es">${SOL.m==='cen'?est(sv.cen[SOL.i]?.[0]||0,17):diaS().r.map(r=>`<em class="z">${r}</em>`).join('')}</s><s>${HI.repeat(pls[0].com)}</s></u>`;d.querySelector('span').textContent=solT();$('ps').replaceChildren(d);$('tim').hidden=true;if(!$('fx').hidden)ctr($('fx'))}
 function solFin(){const win=S.ins.length>0,n=win?rol:ROLDAS+1,s=estr(n,SOL.par),p=SOL.par;let bt;const un=win&&n===1,nov=un&&!ouro(),T=!win?u('st'):un?r_('asn'):n<p?u('r3b'):n===p?u('r3'):s===2?u('r2'):u('r0');
-  if(SOL.m==='cen'){const i=SOL.i,o=sv.cen[i];if(win){if(!o||n<o[1]||s>o[0])sv.cen[i]=[Math.max(s,o?o[0]:0),o?Math.min(n,o[1]):n];sv.lv=i;if(un&&!sv.as.includes(i)){sv.as.push(i);sv.pa=1}}save();if(un)sube();const nx=win&&i<199&&libre(i+1);bt=[[u('map'),cenV],[u('rep'),()=>lvGo(i),nx&&s>1?0:1]];if(nx)bt.push([u('sg'),()=>lvGo(i+1),1])}
+  if(SOL.m==='cen'){const i=SOL.i,o=sv.cen[i];if(win){if(!o||n<o[1]||s>o[0])sv.cen[i]=[Math.max(s,o?o[0]:0),o?Math.min(n,o[1]):n];sv.lv=i;if(un&&!sv.as.includes(i)){sv.as.push(i);sv.pa=1}}save();if(un)sube();const nx=win&&i<CEN.length-1&&libre(i+1);bt=[[u('map'),cenV],[u('rep'),()=>lvGo(i),nx&&s>1?0:1]];if(nx)bt.push([u('sg'),()=>lvGo(i+1),1])}
   else{const d=diaS();d.r.push(n);d.g=0;if(un)sv.dAs=(sv.dAs||0)+1;if(d.r.length>2){sv.pd={n:d.n,r:[...d.r]};const q=sv.dr||{n:0,l:-9,b:0};q.n=q.l===d.n-1?q.n+1:1;q.l=d.n;q.b=Math.max(q.b,q.n);sv.dr=q}save();if(d.r.length>2)sube();bt=d.r.length>2?[[u('res'),diaV,1]]:[[t('menu'),toMenu],[t('next'),diaGo,1]]}
   hud();sheet(T,null,bt,null,null);const q=document.createElement('p');q.className='bes';q.innerHTML=est(s,54);const w=document.createElement('p');w.textContent=win?u('str')(n)+' · '+u('par')+' '+p:SOL.m==='dia'?u('fail'):'';$('eS').replaceChildren(q,w);if(nov){const z=document.createElement('p');z.className='lg';z.append(ballS(4,9).c,r_('asd'));$('eS').append(z)}if(!win)FX.boo()}
-/* pantalla dos 200 mapas: 8 mundos de 25, sen desprazamento */
-const WO=[2,1,0,3,4,5,6,7],feitos=w=>Object.keys(sv.cen).filter(i=>(i/25|0)===w).length,libre=i=>i%25<feitos(i/25|0)+3;
+/* pantalla dos 300 mapas: 12 mundos de 25, sen desprazamento */
+const WO=[2,1,0,3,4,5,6,7,8,9,10,11],feitos=w=>Object.keys(sv.cen).filter(i=>(i/25|0)===w).length,libre=i=>i%25<feitos(i/25|0)+3;
 function cenV(){toBack();if(cw<0)cw=(sv.lv||0)/25|0;cenR();show('cen')}
-function cenR(){$('cT').textContent=u('cen');$('cS').innerHTML=estI(1,20)+`<span>${Object.values(sv.cen).reduce((a,b)=>a+b[0],0)}/600</span>`;$('cW').replaceChildren(...WO.map((w,j)=>{const b=document.createElement('button');b.className=cw===j?'on':'';b.setAttribute('aria-label',t('maps')[w]);b.append(mapI(w));b.onclick=()=>{cw=j;ac();cenR()};return b}));
+function cenR(){$('cT').textContent=u('cen');$('cS').innerHTML=estI(1,20)+`<span>${Object.values(sv.cen).reduce((a,b)=>a+b[0],0)}/${CEN.length*3}</span>`;$('cW').replaceChildren(...WO.map((w,j)=>{const b=document.createElement('button');b.className=cw===j?'on':'';b.setAttribute('aria-label',t('maps')[w]);b.append(mapI(w));b.onclick=()=>{cw=j;ac();cenR()};return b}));
   $('cN').innerHTML=`<span></span><i>${estI(1,17)} ${Object.entries(sv.cen).reduce((a,[i,b])=>a+((i/25|0)===cw?b[0]:0),0)}/75</i>`;$('cN').firstChild.textContent=t('maps')[WO[cw]]+(t('tra')[WO[cw]]?' · '+t('tra')[WO[cw]]:'');
   $('cG').replaceChildren(...Array.from({length:25},(_,k)=>{const i=cw*25+k,o=sv.cen[i],b=document.createElement('button');b.className=o?'fe':libre(i)?'li':'no';b.disabled=!libre(i);b.innerHTML=`<span>${i+1}</span>${o?`<i>${o[1]===1?flaI(15):est(o[0],11)}</i>`:libre(i)?'':pxI(['.ooo.','o...o','ooooo','oo.oo','ooooo'],{o:'#8a7cb8'},13)}`;b.setAttribute('aria-label',u('niv')+' '+(i+1));b.onclick=()=>{ac();lvGo(i)};return b}));$('cP').textContent=u('cenP')}
 /* pantalla do reto do día */
@@ -53,4 +53,4 @@ function diaV(){toBack();const d=diaS(),D=diaDef(d.n),f=d.r.length>2,q=sv.dr||{n
   $('dB').replaceChildren(b(t('back'),toMenu),...(f?[b(r_('rk'),()=>rkV('hx'),1)]:[]),f?b(u('com'),async e=>{const x=diaTx();try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({text:x});return}}catch(_){if(_.name==='AbortError')return}let ok=false;try{await navigator.clipboard.writeText(x);ok=true}catch(_){const a=document.createElement('textarea');a.value=x;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}if(ok)e.textContent=u('cop')}):b(d.r.length||d.g?u('seg'):t('go'),diaGo,1));show('dia')}
 // volve ao fondo de demostración sen pasar polo menú
 function toBack(){SOL=null;$('fx').hidden=true;drag=null;newGame([0,1,2,3].map(i=>({k:1,i,n:''})),1,true)}
-function solMenu(){const n=Object.values(sv.cen).reduce((a,b)=>a+b[0],0),f=diaS().r.length>2;$('bCen').innerHTML=`<span></span><small>${estI(1,15)}${n}/600</small>`;$('bCen').firstChild.textContent=u('cen');$('bDia').innerHTML='<span></span><small></small>';$('bDia').firstChild.textContent=u('dia');$('bDia').lastChild.textContent=f?u('hoxe'):u('nov')}
+function solMenu(){const n=Object.values(sv.cen).reduce((a,b)=>a+b[0],0),f=diaS().r.length>2;$('bCen').innerHTML=`<span></span><small>${estI(1,15)}${n}/${CEN.length*3}</small>`;$('bCen').firstChild.textContent=u('cen');$('bDia').innerHTML='<span></span><small></small>';$('bDia').firstChild.textContent=u('dia');$('bDia').lastChild.textContent=f?u('hoxe'):u('nov')}
