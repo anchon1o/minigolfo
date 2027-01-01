@@ -25,7 +25,7 @@ Modos: partida de 3, 6 ou 9 campos (con persoas ou coa máquina), 200 mapas en 8
 | `src/xogo.js` | Física, xerador de campos, máquina, debuxo, sons, textos e pantallas |
 | `src/mundos.js` | Mundos do 5 ao 8 e a súa decoración |
 | `src/solo.js` | 200 mapas e reto do día |
-| `src/musica.js`, `musica/*.mp3` | Música de fondo: un tema por mundo (0-7) e `M` para o menú |
+| `src/musica.js`, `musica/*.mp3` | Música de fondo: tres cancións por mundo (`0`, `0b`, `0c`… ata `7c`) e `M` para o menú |
 | `tools/musica/` | Partituras (`temas.js`) e gravación (`gravar.py`: fluidsynth, ffmpeg e o banco FluidR3_GM, licenza MIT) |
 | `src/cabeceira.html`, `src/peche.html` | HTML, estilos e tipografía (Jersey 10) |
 | `src/ranking.js` | Burato nun golpe (festa, bóla dourada) e pantalla de rankings |
