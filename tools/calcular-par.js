@@ -1,17 +1,24 @@
-// Volve xogar cunha máquina todos os campos dunha lista e recalcula o par. Se un campo queda imposible ou demasiado doado, busca outro.
-// Faino sempre que cambie a física. Garda o resultado en data/campos.json.
-// Uso: node tools/calcular-par.js cen|dia|mapas [desde]     (o reto do día completo tarda uns minutos)
+// Busca con sementes un campo para cada posto e calcula o par xogándoo cunha máquina que tira case sen fallos.
+// Uso: node tools/calcular-par.js cen|dia|mapas [desde] [ata]   (vai gardando en data/par-<lista>-<desde>.json; con «xuntar» pásase a data/campos.json)
 //   «desde» deixa sen tocar os anteriores: no reto do día, os campos xa xogados (3 por día)
-const fs=require('fs'),path=require('path'),R=path.join(__dirname,'..'),F=path.join(R,'data/campos.json'),K=process.argv[2],DESDE=+process.argv[3]||0;
-const D=JSON.parse(fs.readFileSync(F)),L=D[K];if(!L){console.log('Lista descoñecida. Usa cen, dia ou mapas');process.exit(1)}
-let s=fs.readFileSync(path.join(R,'src/xogo.js'),'utf8').replace('/*DATOS:mapas*/[]',()=>JSON.stringify(D.mapas.map(q=>q.slice(0,5))));
+//      node tools/calcular-par.js xuntar
+// Par = golpes que precisa esa máquina de media nove veces, coa fuxida do burato distinta cada vez, redondeado. Faino sempre que cambie a física ou o trazado.
+const fs=require('fs'),path=require('path'),R=path.join(__dirname,'..'),F=path.join(R,'data/campos.json'),K=process.argv[2];
+const D=JSON.parse(fs.readFileSync(F));
+if(K==='xuntar'){for(const f of fs.readdirSync(path.join(R,'data')).filter(f=>/^par-/.test(f))){const[,k]=f.split('-');for(const[i,q]of JSON.parse(fs.readFileSync(path.join(R,'data',f))))D[k][i]=q;fs.unlinkSync(path.join(R,'data',f))}
+ fs.writeFileSync(F,'{\n'+Object.entries(D).map(([k,v])=>`"${k}":[\n${v.map(q=>JSON.stringify(q)).join(',\n')}\n]`).join(',\n')+'\n}\n');process.exit()}
+const L=D[K];if(!L){console.log('Lista descoñecida. Usa cen, dia ou mapas');process.exit(1)}
+const DESDE=+process.argv[3]||0,ATA=Math.min(L.length,+process.argv[4]||L.length);
+let s=fs.readFileSync(path.join(R,'src/xogo.js'),'utf8').replace('/*CAMPOS*/',()=>fs.readFileSync(path.join(R,'src/campos.js'),'utf8'));
 eval(s.slice(0,s.indexOf('/*END*/'))+`
-const Rn=rng(99);
+RUI=.4;const N=9,Rn=rng(99);
 // xoga un campo; devolve os golpes, 11 se non entra, 99 se algo sae mal
-const xoga=(M,d,sd)=>{const s=fresh(M,1);let r=0;while(!s.ins.length&&r<ROLDAS){r++;deal(s,d.fx<0?'':CARDS[d.fx],rng(sd+5));const e=d.g?escapa(s,d.g,escR(sd,r)):null,q0=Object.create(s);if(e)q0.hole={...s.hole,x:e.eg[0],y:e.eg[1]};const it=think(q0,0,0,Rn);let q;do q=it.next();while(!q.done);if(e)kick(s,e.v);s.mt=0;if(q.value.k!=='h')shoot(s,0,q.value.a,q.value.p,q.value.k);let c=0;do step(s);while(!still(s)&&c++<3000);if(c>2999||s.balls.some(b=>!b.in&&!inP(M.out,b.x,b.y)))return 99;eject(s)}return s.ins.length?r:11};
-const media=(M,d,sd,varia)=>{let t=0;for(let i=0;i<5;i++){const r=xoga(M,d,sd+(varia?i*7e6:0));if(r>10)return 99;t+=r}return t/5};
-const par=m=>Math.max(2,Math.ceil(m+.2));
-const busca=(id,c)=>{const[,th,o,sg,mx,g,fx]=c;for(let q=0;q<8;q++)for(let k=0;k<60;k++){const sd=(id+q*3001)*61+k,O=(o+q)%14,X=(mx+q)%10,M=gen(sd,th,O,(sg+(q>3))%4,X),n=['blades','slopes','tramps','tubes'].reduce((a,z)=>a+M[z].length,0),m=['lakes','sand','walls','springs','rocks','hedges'].reduce((a,z)=>a+M[z].length,0);if(!n||m<Math.min(3,MIX[X].length)||M.gems.length<2)continue;prep(M);const v=media(M,{g,fx},sd,K==='cen');if(v>=1.4&&v<=6)return[sd,th,O,(sg+(q>3))%4,X,g,fx,par(v)]}return null};
-let novos=0;for(let i=DESDE;i<L.length;i++){const c=L[i],v=media(prep(gen(...c.slice(0,5))),{g:c[5],fx:c[6]},c[0],K==='cen');if(v>1.3&&v<6.2)L[i]=[...c.slice(0,7),par(v)];else{const z=busca(400000+i+(K==='dia'?40000:K==='mapas'?20000:0),c);if(z){L[i]=z;novos++}else console.log('Sen campo bo para o',i)}if(i%50===49)console.log(i+1,'/',L.length)}
-console.log('Campos cambiados:',novos)`);
-fs.writeFileSync(F,'{\n'+Object.entries(D).map(([k,v])=>`"${k}":[\n${v.map(q=>JSON.stringify(q)).join(',\n')}\n]`).join(',\n')+'\n}\n');
+const xoga=(M,g,fx,sd)=>{const s=fresh(M,1);s.t=Rn()*9;let r=0;while(!s.ins.length&&r<ROLDAS){r++;deal(s,fx<0?'':CARDS[fx],rng(sd+5));const e=g?escapa(s,g,K==='cen'?Rn:escR(sd,r)):null,q0=Object.create(s);if(e)q0.hole={...s.hole,x:e.eg[0],y:e.eg[1]};const it=think(q0,0,0,Rn);let q;do q=it.next();while(!q.done);if(e)kick(s,e.v);s.mt=0;if(q.value.k!=='h')shoot(s,0,q.value.a,q.value.p,q.value.k);let c=0;do step(s);while(!still(s)&&c++<3000);if(c>2999||s.balls.some(b=>!b.in&&!inP(M.out,b.x,b.y)))return 99;eject(s)}return s.ins.length?r:11};
+const proba=(M,g,fx,sd,lo,hi)=>{let t=0,cedo=0;for(let i=0;i<N;i++){const r=xoga(M,g,fx,sd);if(r>10)return null;t+=r;if(i===2&&(t/3<lo-.7||t/3>hi+.9))return null}const m=t/N;return m>=lo&&m<=hi?m:null};
+// que lle toca a cada posto: [mundo,dificultade,fuxida,carta,media mínima,media máxima]
+const quere=i=>{if(K==='mapas'){const th=i/12|0,df=[0,1,1,2,2,3,2,3,1,3,4,2][i%12];return[th,df,0,-1,1.5,5.4]}
+ if(K==='dia'){const c=L[i],df=[1,2,3][i%3]+(i%21>17?1:0);return[c[1],df,c[5],c[6],[1.9,2.5,2.8][i%3],[3.4,4.3,5.4][i%3]]}
+ const c=L[i],w=i/25|0,p=i%25,df=Math.min(4,Math.floor(p/6.3+(w>2?.5:0)+(w>5?.4:0)));return[w,df,c[5],c[6],[1.5,2,2.4,2.8,3.1][df],[3,3.8,4.5,5.3,6][df]]};
+const sai=[],ult=[],SAL='${path.join(R,'data')}/par-'+K+'-'+DESDE+'-.json';let t0=Date.now();
+for(let i=DESDE;i<ATA;i++){const[th,df,g,fx,lo,hi]=quere(i);let ok=null;for(let k=0;k<260&&!ok;k++){const ab=k>120?.3:0,o=(i*5+(i/14|0)*3+k*9+(K==='dia'?4:0))%14,sd=(K==='cen'?1e5:K==='dia'?3e5:2e5)+i*97+k,M=gen(sd,th,o,9,df);if(M.pz.length<[1,2,2,3,3][df]||ult.includes(th+M.pz.join()))continue;prep(M);const m=proba(M,g,fx,sd,lo-ab,hi+ab*2);if(m){ok=[sd,th,o,9,df,g,fx,Math.max(2,Math.round(m))];ult.push(th+M.pz.join());while(ult.length>(df?6:2))ult.shift();sai.push([i,ok])}}
+ if(!ok)console.log('Sen campo bo para o',i);if(i%10===9||i===ATA-1){fs.writeFileSync(SAL,JSON.stringify(sai));console.log(i+1,'/',ATA,Math.round((Date.now()-t0)/1e3)+'s')}}`);
