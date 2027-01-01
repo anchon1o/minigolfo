@@ -9,10 +9,11 @@ R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..');SF='/usr/sh
 T=json.loads(subprocess.check_output(['node',os.path.join(R,'tools/musica/temas.js')]))
 # instrumento: (programa GM, volume, oitavas)
 IN=dict(vibra=(11,112,0),frauta=(73,96,0),nylon=(24,74,0),acordeon=(21,92,0),pan=(114,104,0),marimba=(12,118,0),uke=(24,66,12),twang=(27,124,0),jazz=(26,124,0),celesta=(8,127,0),piano=(0,92,0),harpa=(46,92,0),
+ harmonica=(22,70,0),asubio=(78,70,0),banxo=(105,72,0),saxo=(66,100,-1),clarinete=(71,92,-1),taberna=(3,76,0),corno=(60,100,0),caixam=(10,120,0),gaita=(109,84,-1),ronco=(109,24,0),fagot=(70,100,0),shaku=(77,92,0),koto=(107,92,0),
  oboe=(68,92,0),doce=(74,100,0),trompeta=(56,84,0),metais=(61,52,0),cadrada=(80,58,0),serra=(81,46,0),cadr2=(80,34,0),baixo8=(38,62,0),
  clave=(6,96,0),coro=(52,62,0),corda=(48,78,0),pizz=(45,92,0),contra=(32,108,0),almofada=(89,54,0))
-MEL={'vibra','frauta','acordeon','pan','twang','celesta','piano','clave','coro','corda','oboe','doce','trompeta','cadrada','serra'}
-BAT=dict(kik=(36,62),shk=(82,58),esc=(42,40),rim=(37,58),cog=(75,46),oso=(75,40),bon=(60,64),con=(64,70),cas=(83,54),caixa=(38,46),pand=(54,50),tam=(41,58),pal=(39,46))
+MEL={'vibra','frauta','acordeon','pan','twang','celesta','piano','clave','coro','corda','oboe','doce','trompeta','cadrada','serra','harmonica','asubio','saxo','clarinete','corno','caixam','gaita','fagot','shaku'}
+BAT=dict(kik=(36,62),shk=(82,58),esc=(42,40),rim=(37,58),cog=(75,46),oso=(75,40),bon=(60,64),con=(64,70),cas=(83,54),caixa=(38,46),pand=(54,50),tam=(41,58),pal=(39,46),zafra=(56,20),lata=(67,40),prato=(49,40),bloco=(76,48),bloco2=(77,48),tri=(81,40),bombo=(41,44),taiko=(41,84))
 def var(n):
     b=[n&127];n>>=7
     while n:b.append(n&127|128);n>>=7
@@ -53,7 +54,7 @@ DUR={}
 fd=os.path.join(R,'data/musica.json')
 if os.path.exists(fd):DUR=json.load(open(fd))
 for k in sys.argv[1:] or T:
-    q=T[k];dur=q['dur'];ev=q['ev']+[[t,'marimba',*x] for t,i,*x in q['ev'] if i=='pan']+[[t,'jazz',*x] for t,i,*x in q['ev'] if i=='twang'];tmp=tempfile.mkdtemp()
+    q=T[k];dur=q['dur'];ev=q['ev']+[[t,'marimba',*x] for t,i,*x in q['ev'] if i=='pan']+[[t,'jazz',*x] for t,i,*x in q['ev'] if i=='twang']+[[t,'oboe',x[0]-12,*x[1:]] for t,i,*x in q['ev'] if i=='gaita'];tmp=tempfile.mkdtemp()
     # tócase tres veces seguidas e quédase a segunda: así o bucle xa leva a cola do final e non ten costura
     E=[[t+n*dur,*x] for n in range(3) for t,*x in ev];midi(E,tmp+'/a.mid')
     subprocess.run(['fluidsynth','-ni','-q','-g','.5','-r',str(SR),'-o','synth.reverb.room-size=0.55','-o','synth.reverb.level=0.5','-o','synth.chorus.active=0','-F',tmp+'/a.wav',SF,tmp+'/a.mid'],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)

@@ -1,10 +1,10 @@
 /* ---------- TRAZADOS ----------
    Cada campo é un percorrido da saída ao burato. Calcúlase o camiño, córtase en seccións e en cada corte móntase un obstáculo COMPLETO que atravesa o paso
    (nada queda solto no medio do campo). Cada mundo ten as súas pezas favoritas. sg=9 na definición indica que o campo é destes; mx = dificultade (0-4). */
-const PEZ=[['rampla','tubo','pinos','mole'],['muino','cinta','foso','garda'],['foso','garda','muino','mole'],['foso','garda','mole','chicane'],['garda','pinos','chicane','rampla'],['tubo','cinta','garda','pinos'],['pinos','muino','cinta','garda'],['garda','tubo','muino','mole'],['disco','mole','foso','pinos'],['disco','muino','garda','tubo'],['porta','foso','garda','mole'],['porta','pinos','tubo','rampla']],
+const PEZ=[['rampla','tubo','pinos','mole'],['muino','cinta','foso','garda'],['foso','garda','muino','mole'],['foso','garda','mole','chicane'],['garda','pinos','chicane','rampla'],['tubo','cinta','garda','pinos'],['pinos','muino','cinta','garda'],['garda','tubo','muino','mole'],['disco','mole','foso','pinos'],['disco','muino','garda','tubo'],['porta','foso','garda','mole'],['porta','pinos','tubo','rampla'],['canon','foso','garda','pinos'],['canon','garda','pinos','mole'],['iman','cinta','muino','mole'],['canon','porta','garda','tubo'],['canon','disco','pinos','cinta'],['garda','foso','muino','mole'],['iman','porta','tubo','rampla'],['foso','garda','mole','pinos']],
  RESTO=['chicane','pinos','foso','muino','garda','mole','rampla'];
 function trazo(seed,th,o,df){
-  const R=rng(seed*7919+13),T=OUT[o],hole=T.h[R()*T.h.length|0],O=T.o,M={th,sd:seed,nv:1,...WG[th],tee:T.t,hole,out:O,lakes:[],sand:[],walls:[],rocks:[],springs:[],hedges:[],gems:[],blades:[],slopes:[],tramps:[],tubes:[],bumps:[],gards:[],planks:[],moles:[],discs:[],ports:[],hills:[]};
+  const R=rng(seed*7919+13),T=OUT[o],hole=T.h[R()*T.h.length|0],O=T.o,M={th,sd:seed,nv:1,...WG[th],tee:T.t,hole,out:O,lakes:[],sand:[],walls:[],rocks:[],springs:[],hedges:[],gems:[],blades:[],slopes:[],tramps:[],tubes:[],bumps:[],gards:[],planks:[],moles:[],discs:[],ports:[],cans:[],mags:[],hills:[]};
   M.rg=(M.rg||400)*.86;
   const W=38,H2=56,cel=(x,y)=>clamp(x/20|0,0,W-1)+clamp(y/20|0,0,H2-1)*W,edge=(x,y)=>{let m=1e9;for(let i=0;i<O.length;i++){const a=O[i],b=O[(i+1)%O.length];m=Math.min(m,hyp(...sd(x,y,{ax:a[0],ay:a[1],bx:b[0],by:b[1]})))}return m};
   // camiño máis curto, custando máis canto máis pegado ao bordo: vai polo medio do paso
@@ -26,6 +26,8 @@ function trazo(seed,th,o,df){
   const lagoa=(k,x0,x1,b0,b1)=>{const p=[],n=Math.max(3,Math.round((x1-x0)/40));for(let j=0;j<=n;j++)p.push(pt(k,x0+(x1-x0)*j/n,b0+(j&&j<n?(R()-.5)*12:0)));for(let j=n;j>=0;j--)p.push(pt(k,x0+(x1-x0)*j/n,b1+(j&&j<n?(R()-.5)*12:0)));M.lakes.push({p});ocupa(k,x0,x1,(b0+b1)/2,(b1-b0)/2)};
   const PZ={
    muino:k=>{if(k.A+k.B<150)return 0;const l=46+R()*8|0,x=oco(k,l+12);muro(k,x,l+12);M.blades.push([...pt(k,x,0),l,(R()<.5?-1:1)*(2.5-df*.12+R()*.5)]);occ.push([...pt(k,x,0),l+10]);return 1},
+   canon:k=>{const w=k.A+k.B;if(w<140)return 0;const x=clamp((R()-.5)*w*.6+(k.B-k.A)/2,-k.A+36,k.B-36),y=clamp((R()-.5)*w*.6+(k.B-k.A)/2,-k.A+40,k.B-40),a=pt(k,x,-58),b=pt(k,y,84+R()*26);if(!inP(O,...a)||!inP(O,...b)||edge(...a)<24||edge(...b)<30)return 0;M.walls.push([pt(k,-k.A-6,0),pt(k,k.B+6,0)]);ocupa(k,-k.A,k.B,0,16);M.cans.push([...a,...b]);occ.push([...a,26],[...b,26]);return 1},
+   iman:k=>{const w=k.A+k.B;if(w<170)return 0;const h=50,x=oco(k,h),z=R()<.5?-1:1;muro(k,x,h);const a=pt(k,x+z*(h+14),-44);if(!inP(O,...a)||edge(...a)<20)return 0;M.mags.push([...a,150,th===18?-620:560]);occ.push([...a,34]);const b=pt(k,x-z*(h+4),56);if(R()<.6&&inP(O,...b)&&edge(...b)>20){M.mags.push([...b,130,th===18?-560:500]);occ.push([...b,34])}return 1},
    disco:k=>{const w=k.A+k.B;if(w<160)return 0;const r=Math.min(66,w/2-16),x=oco(k,r);muro(k,x,r+4);M.discs.push([...pt(k,x,0),r,(R()<.5?-1:1)*(2.1+R()*.6)]);occ.push([...pt(k,x,0),r+8]);return 1},
    porta:k=>{const w=k.A+k.B;if(w<130)return 0;const h=Math.min(46,w/2-24),x=oco(k,h);muro(k,x,h+4);M.ports.push([...pt(k,x-h+6,0),...pt(k,x+h-6,0),2.6+R()*.9,R()]);occ.push([...pt(k,x,0),h+6]);return 1},
    garda:k=>{if(k.A+k.B<150)return 0;const h=Math.min(64,(k.A+k.B)/2-30),x=oco(k,h);muro(k,x,h);M.gards.push([...pt(k,x,0),k.u[0],k.u[1],h-17,2.1+R()*.8-df*.1,R()]);occ.push([...pt(k,x,0),h]);return 1},
@@ -41,10 +43,12 @@ function trazo(seed,th,o,df){
   // ningún muro novo pode tocar os obstáculos que xa hai
   const tr=q=>q.slice(1).map((b,i)=>[q[i],b]),ds=(p,s)=>hyp(...sd(p[0],p[1],{ax:s[0][0],ay:s[0][1],bx:s[1][0],by:s[1][1]})),gi=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),preto=(s,t)=>gi(s[0],s[1],t[0])*gi(s[0],s[1],t[1])<0&&gi(t[0],t[1],s[0])*gi(t[0],t[1],s[1])<0||Math.min(ds(s[0],t),ds(s[1],t),ds(t[0],s),ds(t[1],s))<46;
   const cruza=(w,h)=>{const N=[...M.walls.slice(w),...M.hedges.slice(h)].flatMap(tr),V=[...M.walls.slice(0,w),...M.hedges.slice(0,h)].flatMap(tr),O2=[...M.discs,...M.blades,...M.moles,...M.gards].map(q=>[q[0],q[1],q[4]>20?q[4]:q[2]]);return N.some(s=>V.some(t=>preto(s,t))||O2.some(o=>{const d=ds(o,s);return d<o[2]*.6}))};
+  // nin os pinos poden quedar riba dun muro, dunha ponte ou da auga
+  const pinta=(b,w)=>{const t=[...M.walls,...M.hedges,...M.planks.map(q=>[q.a,q.b])].flatMap(tr);return(b<M.bumps.length||w<M.walls.length||M.lakes.length)&&M.bumps.some(p=>t.some(s=>ds(p,s)<26)||M.lakes.some(l=>inP(l.p,p[0],p[1])))};
   /* reparto: cortes separados ao longo do camiño; a primeira peza é a máis propia do mundo */
   const quer=[1,2,3,3,4][df],n=Math.max(1,Math.min(quer,Math.floor((LT-260)/185)+(LT>430?0:1))),fav=PEZ[th].slice(),us=new Set;let pos=0;M.pz=[];
   for(let j=0;j<n;j++){const a=150,b=LT-130,paso=(b-a)/n;let ok=0;for(let q=0;q<26&&!ok;q++){const s=a+paso*(j+.5)+(R()-.5)*paso*.5,L=(q<14?fav:RESTO).filter(z=>!us.has(z)),z=L[j===0&&q<6&&df?R()*2|0:R()*L.length|0];if(!z)continue;const k=corte(s,z==='cinta');if(!k||pos&&s-pos<150)continue;
-     const copia=JSON.stringify(M),oc=occ.length;const nW=M.walls.length+M.lakes.length*0,nH=M.hedges.length;if(PZ[z](k)&&!cruza(nW,nH)){ok=1;us.add(z);pos=s;M.pz.push(z)}else{const c=JSON.parse(copia);for(const x in c)M[x]=c[x];occ.length=oc}}}
+     const copia=JSON.stringify(M),oc=occ.length;const nW=M.walls.length,nH=M.hedges.length,nB=M.bumps.length;if(PZ[z](k)&&!cruza(nW,nH)&&!pinta(nB,nW)){ok=1;us.add(z);pos=s;M.pz.push(z)}else{const c=JSON.parse(copia);for(const x in c)M[x]=c[x];occ.length=oc}}}
   /* arredor do burato, segundo a dificultade: búnker en medialúa ou arco de muro aberto por un lado */
   {const a=en(LT-60),g=Math.round(Math.atan2(a[1]-hole[1],a[0]-hole[0])/(Math.PI/4))*Math.PI/4,at=(r,w)=>[par(hole[0]+Math.cos(w)*r),par(hole[1]+Math.sin(w)*r)],sg=R();
    if(df>1&&sg<.5){const s=R()<.5?1:-1,L=[-1.1,-.55,0,.55,1.1].map(w=>at(74,g+w+s*.35));if(L.every(q=>inP(O,...q)&&edge(...q)>12&&occ.slice(2).every(o=>hyp(o[0]-q[0],o[1]-q[1])>o[2]+14)))M.walls.push(L),L.forEach(q=>occ.push([...q,14]))}

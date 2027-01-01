@@ -15,7 +15,7 @@ by ancho
 - **Burato nervioso:** treme cando alguén que xa planeou o vai mover, pero ás veces é unha falsa alarma.
 - **Empate:** gaña quen metese máis bólas e, despois, quen entrase máis veces a primeira.
 
-Modos: partida de 3, 6 ou 9 campos (con persoas ou coa máquina), 300 mapas en 8 mundos e reto do día.
+Modos: partida de 3, 6 ou 9 campos (con persoas ou coa máquina), 500 mapas en 8 mundos e reto do día.
 
 ## Ficheiros
 
@@ -23,16 +23,16 @@ Modos: partida de 3, 6 ou 9 campos (con persoas ou coa máquina), 300 mapas en 8
 |---|---|
 | `index.html` | O xogo completo, xa construído. **Non se edita a man.** |
 | `src/xogo.js` | Física, xerador de campos, máquina, debuxo, sons, textos e pantallas |
-| `src/mundos.js`, `src/mundos2.js` | Mundos do 5 ao 8 e do 9 ao 12, coa súa decoración |
+| `src/mundos.js`, `src/mundos2.js`, `src/mundos3.js` | Mundos do 5 ao 8, do 9 ao 12 e do 13 ao 20, coa súa decoración |
 | `src/campos.js` | Trazados: camiño da saída ao burato e obstáculos completos que cortan o paso |
-| `src/pezas.js`, `src/pezas2.js` | Debuxo das pezas con tema de cada mundo e das pasarelas |
-| `src/solo.js` | 300 mapas e reto do día |
-| `src/musica.js`, `musica/*.mp3` | Música de fondo: tres cancións por mundo (`0`, `0b`, `0c`… ata `11c`) e `M` para o menú |
+| `src/pezas.js`, `src/pezas2.js`, `src/pezas3.js` | Debuxo das pezas con tema de cada mundo e das pasarelas |
+| `src/solo.js` | 500 mapas e reto do día |
+| `src/musica.js`, `musica/*.mp3` | Música de fondo: tres cancións por mundo (`0`, `0b`, `0c`… ata `19c`) e `M` para o menú |
 | `tools/musica/` | Partituras (`temas.js`) e gravación (`gravar.py`: fluidsynth, ffmpeg e o banco FluidR3_GM, licenza MIT) |
 | `src/cabeceira.html`, `src/peche.html` | HTML, estilos e tipografía (Jersey 10) |
 | `src/ranking.js` | Burato nun golpe (festa, bóla dourada) e pantalla de rankings |
 | `src/ranking.html` | Páxina solta do ranking (constrúese en `ranking.html`) |
-| `data/campos.json` | Campos e pares: `mapas` (partida), `cen` (300 mapas) e `dia` (3 por día) |
+| `data/campos.json` | Campos e pares: `mapas` (partida), `cen` (500 mapas) e `dia` (3 por día) |
 | `tools/construir.js` | Xunta todo en `index.html` |
 | `tools/calcular-par.js` | Xoga os campos cunha máquina e recalcula o par |
 
@@ -48,9 +48,9 @@ Non fai falta instalar nada máis ca Node.js. A tipografía Jersey 10 é libre (
 
 ## Rankings
 
-En Supabase `xogos`: táboas `mgf_reto` (reto do día) e `mgf_ases` (buratos nun golpe dos 300 mapas e do reto), só accesibles coas funcións `mgf_garda` e `mgf_ranking`. O reto ordénase por menos golpes, máis buratos nun golpe e quen chegou antes. O nome é o do carné de Cagando ou un alcume.
+En Supabase `xogos`: táboas `mgf_reto` (reto do día) e `mgf_ases` (buratos nun golpe dos 500 mapas e do reto), só accesibles coas funcións `mgf_garda` e `mgf_ranking`. O reto ordénase por menos golpes, máis buratos nun golpe e quen chegou antes. O nome é o do carné de Cagando ou un alcume.
 
-Un burato nun golpe é meter a bóla no primeiro tiro. O primeiro dá a bóla dourada para os 300 mapas e o reto.
+Un burato nun golpe é meter a bóla no primeiro tiro. O primeiro dá a bóla dourada para os 500 mapas e o reto.
 
 ## Publicación
 
