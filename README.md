@@ -29,6 +29,7 @@ Modos: partida de 3, 6 ou 9 campos (con persoas ou coa máquina), 500 mapas en 8
 | `src/solo.js` | 500 mapas e reto do día |
 | `src/musica.js`, `musica/*.mp3` | Música de fondo: tres cancións por mundo (`0`, `0b`, `0c`… ata `19c`) e `M` para o menú |
 | `tools/musica/` | Partituras (`temas.js`) e gravación (`gravar.py`: fluidsynth, ffmpeg e o banco FluidR3_GM, licenza MIT) |
+| `src/xogadas.js` | Xogadas gardadas: gravación de cada tiro, galería, visor e vídeo |
 | `src/cabeceira.html`, `src/peche.html` | HTML, estilos e tipografía (Jersey 10) |
 | `src/ranking.js` | Burato nun golpe (festa, bóla dourada) e pantalla de rankings |
 | `src/ranking.html` | Páxina solta do ranking (constrúese en `ranking.html`) |
@@ -53,6 +54,10 @@ Non fai falta instalar nada máis ca Node.js. A tipografía Jersey 10 é libre (
 En Supabase `xogos`: táboas `mgf_reto` (reto do día) e `mgf_ases` (buratos nun golpe dos 500 mapas e do reto), só accesibles coas funcións `mgf_garda` e `mgf_ranking`. O reto ordénase por menos golpes, máis buratos nun golpe e quen chegou antes. O nome é o do carné de Cagando ou un alcume.
 
 Un burato nun golpe é meter a bóla no primeiro tiro. O primeiro dá a bóla dourada para os 500 mapas e o reto.
+
+## Xogadas gardadas
+
+De cada tiro gárdanse as posicións (40 por segundo) e os avisos, máis unha copia do campo, para que a repetición se vexa igual aínda que cambien a física ou os trazados. Van en IndexedDB (`minigolfo` / `xogadas`, 60 como moito), non en localStorage, porque o carné de Cagando copia todo o localStorage. O vídeo grávase no propio móbil con MediaRecorder.
 
 ## Publicación
 

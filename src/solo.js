@@ -16,7 +16,7 @@ const diaDef=n=>{const k=((n-1)%(DIA.length/3)+DIA.length/3)%(DIA.length/3);retu
 const diaS=()=>{const n=hoxe();if(!sv.d||sv.d.n!==n)sv.d={n,r:[],g:0};return sv.d};
 const EST=['...o...','..oyo..','oooyooo','oyyyyyo','.oyyyo.','.oyoyo.','ooo.ooo'],estI=(on,w=18)=>pxI(EST,on?{o:'#7c4a10',y:'#ffd040'}:{o:'#7a6a9a',y:'#4a3f70'},w),est=(n,w)=>[1,2,3].map(i=>estI(i<=n,w)).join('');
 const estr=(g,p)=>g>ROLDAS?0:g<=p?3:g===p+1?2:1;
-function soloGo(ctx,def,base=0){SOL={...ctx,def,base,g:def[5],par:def[7],e:null};demo=false;pls=[{k:0,i:ouro()?4:0,n:'',pts:0,gain:0,ins:0,fst:0,h:[],com:COMO}];nf=1;fi=0;seq=[gen(...def.slice(0,5))];Object.assign(seen,sv.se);startField()}
+function soloGo(ctx,def,base=0){SOL={...ctx,def,base,g:def[5],par:def[7],e:null};demo=false;pls=[{k:0,i:ouro()?4:0,n:'',pts:0,gain:0,ins:0,fst:0,h:[],com:COMO}];nf=1;fi=0;seq=[xera(...def.slice(0,5))];Object.assign(seen,sv.se);startField()}
 const lvGo=i=>{cw=i/25|0;soloGo({m:'cen',i},CEN[i])};
 const diaGo=()=>{const d=diaS();if(d.r.length>2)return diaV();soloGo({m:'dia',i:d.r.length},diaDef(d.n)[d.r.length],Math.min(d.g,ROLDAS-1))};
 const solT=()=>SOL.m==='cen'?u('niv')+' '+(SOL.i+1):t('field')+' '+(SOL.i+1)+'/3';
