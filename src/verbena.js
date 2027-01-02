@@ -1,0 +1,75 @@
+/* ---------- VERBENA: 25 atraccións ----------
+   Aquí non hai sorteo de pezas: cada nivel é unha atracción da feira, con silueta e mecánica propias. sg=8 na definición; o = número de atracción.
+   P: percorrido da saída ao burato [x,y,medio ancho], do que sae o contorno; X: tramos engadidos; z: pezas [nome, punto do percorrido 0-1, opción]; f: que hai arredor do burato. */
+const REC=[
+ {n:['A entrada','L’entrada','Sarrera','La entrada'],P:[[560,980,120],[520,720,115],[260,560,120],[240,330,120],[460,170,125]],z:[['tir',.46,2]]},
+ {n:['O tiovivo','Els cavallets','Zaldiko-maldikoak','El tiovivo'],P:[[380,1000,105],[380,800,90],[380,530,285],[380,270,90],[380,150,105]],z:[['tio',.52]]},
+ {n:['Tiro ao branco','Tir al blanc','Tiro-barraka','Tiro al blanco'],P:[[170,980,120],[170,650,120],[380,520,110],[590,650,110],[590,300,120],[590,170,120]],z:[['tir',.2,2],['tir',.8,2]]},
+ {n:['Autos de choque','Autos de xoc','Talka-autoak','Autos de choque'],P:[[140,1000,95],[200,820,170],[200,480,170],[540,480,170],[640,200,110],[640,140,95]],X:[[[200,820,170],[540,820,170],[540,480,170]]],z:[['cho',.45,5]]},
+ {n:['O tobogán','El tobogan','Txirrista','El tobogán'],P:[[180,150,110],[180,300,70],[180,480,66],[180,700,70],[330,900,170],[590,800,130],[610,560,100],[610,420,105]],z:[['cin',.17],['cin',.33],['inf',.62]]},
+ {n:['A noria','La sínia','Noria','La noria'],P:[[640,1000,95],[560,860,90],[380,560,270],[200,260,90],[130,140,90]],z:[['nor',.5]]},
+ {n:['O castelo inchable','El castell inflable','Gaztelu puzgarria','El castillo hinchable'],P:[[170,960,130],[170,520,130],[380,220,150],[590,520,130],[590,960,130]],z:[['inf',.22],['inf',.5],['inf',.78]]},
+ {n:['Os cubiletes','Els gobelets','Gobeleteak','Los cubiletes'],P:[[380,990,120],[380,700,250],[380,420,200],[380,160,120]],z:[['cub',.5]]},
+ {n:['O tren da bruxa','El tren de la bruixa','Sorginaren trena','El tren de la bruja'],P:[[140,990,90],[330,990,76],[560,990,76],[640,850,76],[530,715,76],[250,715,76],[130,580,76],[250,440,76],[530,440,76],[640,290,76],[500,150,76],[180,150,95]],z:[['cin',.12],['por',.36],['cin',.58,1],['por',.86]]},
+ {n:['Os espellos','Els miralls','Ispiluak','Los espejos'],P:[[130,990,90],[250,830,200],[510,560,230],[290,310,200],[620,150,95]],z:[['esp',.3],['esp',.68]]},
+ {n:['A máquina do millón','La màquina del milió','Pinball makina','La máquina del millón'],P:[[660,1010,75],[660,700,75],[600,360,110],[360,260,190],[340,560,210],[330,850,140],[330,980,110]],z:[['bil',.48],['bil',.76]]},
+ {n:['O home bala','L’home bala','Gizon-bala','El hombre bala'],P:[[380,1000,130],[380,760,170],[380,500,190],[380,180,150]],z:[['hom',.42]]},
+ {n:['A pesca de patos','La pesca d’ànecs','Ahate-arrantza','La pesca de patos'],P:[[130,1000,90],[130,760,95],[250,560,200],[510,560,200],[630,330,95],[630,140,95]],X:[[[250,560,200],[380,690,200],[510,560,200]]],z:[['pat',.5]]},
+ {n:['As engrenaxes','Els engranatges','Engranajeak','Los engranajes'],P:[[200,1000,110],[220,760,140],[380,560,235],[540,360,140],[560,150,110]],z:[['eng',.5]]},
+ {n:['A cama elástica','El llit elàstic','Ohe elastikoa','La cama elástica'],P:[[150,170,110],[150,560,105],[190,900,120],[470,940,120],[610,700,105],[610,360,110]],z:[['sal',.28],['sal',.74]]},
+ {n:['A montaña rusa','La muntanya russa','Errusiar mendia','La montaña rusa'],P:[[130,1000,92],[330,900,100],[560,760,112],[600,600,105],[380,470,112],[170,350,105],[230,190,100],[480,140,100]],z:[['mon',.27],['mon',.62]]},
+ {n:['Dous camiños','Dos camins','Bi bide','Dos caminos'],P:[[380,1010,110],[380,880,120],[380,560,320],[380,240,120],[380,130,95]],z:[['bif',.5]]},
+ {n:['As carpas','Les carpes','Karpak','Las carpas'],P:[[630,1000,100],[420,930,110],[200,720,160],[380,470,220],[600,260,130],[620,150,110]],z:[['lat',.34],['lat',.68]]},
+ {n:['O polbo','El pop','Olagarroa','El pulpo'],P:[[110,1010,80],[210,850,110],[380,560,290],[560,270,110],[650,130,85]],X:[[[380,560,200],[140,270,85]],[[380,560,200],[630,870,85]]],z:[['pul',.5]]},
+ {n:['A barca viquinga','El vaixell viking','Ontzi bikingoa','El barco vikingo'],P:[[380,1000,120],[380,830,220],[380,330,220],[380,160,120]],z:[['bar',.5]],f:'sand'},
+ {n:['O látego','El fuet','Zartailua','El látigo'],P:[[128,1010,95],[128,800,92],[128,480,88],[210,190,100],[500,140,95],[630,380,95],[560,680,105],[375,560,110]],z:[['cin',.22],['por',.5],['pin3',.8]]},
+ {n:['A casa do terror','La casa del terror','Beldurraren etxea','La casa del terror'],P:[[140,980,110],[140,700,130],[380,600,150],[620,720,130],[620,400,130],[380,260,150],[140,180,110]],z:[['tir',.2,2],['ima',.4],['tir',.64,2]]},
+ {n:['O circo','El circ','Zirkua','El circo'],P:[[380,1020,90],[380,860,130],[380,500,320]],z:[['tir',.28,2]],f:'pista'},
+ {n:['Os fogos','Els focs','Su artifizialak','Los fuegos'],P:[[380,1020,85],[380,800,110],[380,540,220],[200,300,110],[110,150,80]],X:[[[380,540,200],[650,360,90]],[[380,540,200],[110,720,90]],[[380,540,200],[660,760,90]],[[380,540,200],[520,160,90]]],z:[['hom',.24,1],['nor',.55]],f:'foxo'},
+ {n:['A gran traca','La gran traca','Azken traka','La gran traca'],P:[[130,1000,95],[240,830,170],[540,790,170],[590,520,150],[300,450,170],[180,220,120],[420,150,110]],z:[['cho',.2,2],['tir',.46,2],['nor',.66],['ima',.84]],f:'foxo'}];
+const recN=M=>M.rec===undefined?'':REC[M.rec].n[sv.lg];
+// contorno dunha cinta de ancho variable: campo de distancias, curva de nivel e simplificación
+function fita(L){const U=12,W=Math.ceil(WW/U)+3,H=Math.ceil(WH/U)+3,F=new Float32Array(W*H).fill(-99),C=[];
+  for(const P of L)for(let i=0;i<P.length-1;i++){const a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],d=P[Math.min(P.length-1,i+2)],n=Math.max(4,hyp(c[0]-b[0],c[1]-b[1])/14|0);for(let j=0;j<=n;j++){const t=j/n,t2=t*t,t3=t2*t,q=k=>.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t2+(3*b[k]-a[k]-3*c[k]+d[k])*t3),s=t*t*(3-2*t);C.push([q(0),q(1),b[2]+(c[2]-b[2])*s])}}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=(x-1)*U,Y=(y-1)*U;let m=Math.min(X-36,Y-36,WW-36-X,WH-36-Y),f=-99;for(const c of C)f=Math.max(f,c[2]-hyp(c[0]-X,c[1]-Y));F[y*W+x]=Math.min(f,m)}
+  const S=new Map,pt=(x,y,h)=>{const a=F[y*W+x],b=h?F[y*W+x+1]:F[(y+1)*W+x],u=a/(a-b);return h?[(x+u-1)*U,(y-1)*U]:[(x-1)*U,(y+u-1)*U]},K=(x,y,h)=>x+','+y+','+h;
+  for(let y=0;y<H-1;y++)for(let x=0;x<W-1;x++){const c=(F[y*W+x]>0)|(F[y*W+x+1]>0)<<1|(F[(y+1)*W+x+1]>0)<<2|(F[(y+1)*W+x]>0)<<3,T=[x,y,1],R=[x+1,y,0],B=[x,y+1,1],I=[x,y,0],G={1:[[I,T]],2:[[T,R]],3:[[I,R]],4:[[R,B]],5:[[I,T],[R,B]],6:[[T,B]],7:[[I,B]],8:[[B,I]],9:[[B,T]],10:[[T,R],[B,I]],11:[[B,R]],12:[[R,I]],13:[[R,T]],14:[[T,I]]}[c];if(G)for(const[a,b]of G)S.set(K(...a),b)}
+  let best=[];while(S.size){let k=S.keys().next().value;const o=[];while(S.has(k)){const n=S.get(k);S.delete(k);o.push(pt(...n));k=K(...n)}if(o.length>best.length)best=o}
+  const sim=(P,e)=>{if(P.length<3)return P;let m=0,k=0;const a=P[0],b=P.at(-1);for(let i=1;i<P.length-1;i++){const d=hyp(...sd(P[i][0],P[i][1],{ax:a[0],ay:a[1],bx:b[0],by:b[1]}));if(d>m){m=d;k=i}}return m<e?[a,b]:[...sim(P.slice(0,k+1),e).slice(0,-1),...sim(P.slice(k),e)]},h=best.length>>1;
+  return[...sim(best.slice(0,h+1),2.2).slice(0,-1),...sim([...best.slice(h),best[0]],2.2).slice(0,-1)].map(q=>q.map(v=>Math.round(v*2)/2))}
+const recO={};function recT(o,esp){const k=o+(esp?'e':'');if(!recO[k]){const r=REC[o],e=P=>P.map(q=>[esp?WW-q[0]:q[0],q[1],q[2]]),P=e(r.P);recO[k]={o:fita([P,...(r.X||[]).map(e)]),t:P[0].slice(0,2),h:[P.at(-1).slice(0,2)]}}return recO[k]}
+// as pezas da feira. q = ferramentas de trazo()
+const feira=({M,R,O,df,pt,edge,occ,ocupa,muro,lagoa,hole})=>{const med=k=>(k.B-k.A)/2,an=k=>k.A+k.B,dentro=(p,r)=>inP(O,...p)&&edge(...p)>r,po=(p,r)=>occ.push([...p,r]),sg=()=>R()<.5?-1:1;return{
+  // muro con n portas que abren por quendas
+  tir:(k,n)=>{const w=an(k),s=w/n;if(s<74)return 0;const T=2.8+R()*.6,f=R();let a=-k.A-6;for(let j=0;j<n;j++){const x=-k.A+s*(j+.5);M.walls.push([pt(k,a,0),pt(k,x-32,0)]);M.ports.push([...pt(k,x-26,0),...pt(k,x+26,0),T,f+j/n]);a=x+32}M.walls.push([pt(k,a,0),pt(k,k.B+6,0)]);ocupa(k,-k.A,k.B,0,30);return 1},
+  // prato enorme cun poste no medio
+  tio:k=>{const r=Math.min(150,an(k)/2-95),c=pt(k,med(k),0);M.discs.push([...c,r,sg()*(1.5+R()*.4)]);M.moles.push([...c,34]);po(c,r+14);for(let j=0;j<4;j++){const a=Math.PI/4+j*Math.PI/2,p=[c[0]+Math.cos(a)*(r+52),c[1]+Math.sin(a)*(r+52)].map(Math.round);if(dentro(p,24)){M.bumps.push([...p,12]);po(p,16)}}return 1},
+  cho:(k,n=3)=>{const w=an(k)/2;for(let j=0;j<n;j++){const b=(j-(n-1)/2)*92,c=pt(k,med(k),b);let a=w-34;while(a>40&&!(dentro(pt(k,med(k)-a,b),22)&&dentro(pt(k,med(k)+a,b),22)))a-=6;M.gards.push([...c,k.u[0],k.u[1],a,3+R()*1.6,R()])}const z=sg(),c=pt(k,med(k)+z*w*.3,46);if(n>2){M.gards.push([...pt(k,med(k)-z*w*.55,0),k.v[0],k.v[1],70,2.6+R()*.6,R()])}ocupa(k,-k.A,k.B,0,n*46);return 1},
+  nor:k=>{const c=pt(k,med(k),0),l=Math.min(138,an(k)/2-62),T=sg()*(5.4+R()*1.2-df*.25);if(l<60)return 0;M.blades.push([...c,l,T,0],[...c,l,T,Math.PI/2]);po(c,l+12);return 1},
+  pul:k=>{const m=med(k),L=78,f=R()*3;[[-98,70],[98,70],[0,-92]].forEach(([a,b],j)=>{M.blades.push([...pt(k,m+a,b),L,(j%2?-1:1)*(3+j*.5),f+j]);po(pt(k,m+a,b),L+8)});return 1},
+  // cinta a todo o ancho do paso
+  cin:(k,contra)=>{if(Math.abs(k.u[0]*k.u[1])>.01)return 0;const v=Math.abs(k.v[1])>.5,w=an(k)/2-3,c=pt(k,med(k),0),s=contra?-1:1,l=contra?40:64;M.slopes.push([...c,v?w:l,v?l:w,v?0:Math.sign(k.v[0])*s,v?Math.sign(k.v[1])*s:0]);ocupa(k,-k.A,k.B,0,l);return 1},
+  // paredes que botan en espiña, a un lado e ao outro
+  inf:k=>{const z=sg(),w=an(k);if(w<170)return 0;[[z,-66],[-z,6],[z,78]].forEach(([q,b])=>{let e=q>0?k.B-14:-k.A+14;for(let n=0;n<40&&!dentro(pt(k,e,b-26),9);n++)e-=q*8;const i=e-q*Math.min(96,w*.36);if(dentro(pt(k,i,b+22),30))M.springs.push([pt(k,e,b-26),pt(k,i,b+22)])});ocupa(k,-k.A,k.B,6,90);return 1},
+  // tres bocas: unha pasa o muro polo medio, outra déixate na area e outra devólvete
+  cub:k=>{const w=an(k);if(w<330)return 0;M.walls.push([pt(k,-k.A-6,0),pt(k,k.B+6,0)]);ocupa(k,-k.A,k.B,0,18);const X=[-.3,0,.3].map(f=>med(k)+w*f),D=[[med(k),118],[med(k)+sg()*w*.24,92],[med(k)+sg()*50,-196]],o=[0,1,2].sort(()=>R()-.5);o.forEach((d,j)=>{const a=pt(k,X[j],-76),b=pt(k,...D[d]);M.tubes.push([...a,...b]);po(a,26);po(b,26);if(d===1)M.sand.push([...pt(k,D[1][0],128),62,40,3])});return M.tubes.every(t=>dentro([t[0],t[1]],26)&&dentro([t[2],t[3]],26))},
+  esp:k=>{const w=an(k),s=sg();let n=0;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){if((i+j)&1)continue;const c=[med(k)+i*w*.29,j*96],d=(i+j?1:-1)*s,l=34,a=pt(k,c[0]-l,c[1]-l*d),b=pt(k,c[0]+l,c[1]+l*d);if(!dentro(a,34)||!dentro(b,34))continue;M.walls.push([a,b]);n++}ocupa(k,-k.A,k.B,0,110);return n>2},
+  // rombo de pinos con dúas bandas elásticas
+  bil:k=>{const m=med(k),w=an(k);let n=0;for(const[a,b]of[[0,-88],[-44,-44],[44,-44],[-88,0],[0,0],[88,0],[-44,44],[44,44]]){const p=pt(k,m+a,b);if(dentro(p,30)){M.bumps.push([...p,12]);po(p,20);n++}}for(const z of[-1,1]){const a=pt(k,m+z*(w/2-14),62),b=pt(k,m+z*(w/2-84),112);if(dentro(b,20)&&inP(O,...a))M.springs.push([a,b]),ocupa(k,m+z*(w/2-84),m+z*(w/2-14),90,24)}return n>4},
+  // lago sen ponte: só se cruza disparado (ou cun bo golpe alto)
+  hom:(k,cur)=>{const l=cur?70:165,a=pt(k,med(k)+sg()*Math.min(60,an(k)*.16),-44),b=pt(k,med(k),l+58);if(!dentro(a,24)||!dentro(b,30))return 0;lagoa(k,-k.A-4,k.B+4,-4,l);if(cur)M.planks.push({a:pt(k,-k.A+40,-20),b:pt(k,-k.A+40,l+16),w:20});M.cans.push([...a,...b]);po(a,26);po(b,34);return 1},
+  pat:k=>{const w=an(k),m=med(k);lagoa(k,-k.A-4,k.B+4,-74,74);for(const z of[-1,1]){M.planks.push({a:pt(k,m+z*w*.24,-90),b:pt(k,m+z*w*.24,90),w:23});po(pt(k,m+z*w*.24,-98),30);po(pt(k,m+z*w*.24,98),30)}for(const[b,f]of[[-30,0],[34,.4]])M.gards.push([...pt(k,m,b),k.u[0],k.u[1],w*.24+34,3.4+R()*.5,f+R()*.1]);return 1},
+  eng:k=>{const m=med(k),w=an(k),r=Math.min(70,w/5.4),s=sg();for(const[a,b,z]of[[-r-4,-r*.75,1],[r+4,-r*.75,-1],[0,r+2,1]]){const p=pt(k,m+a,b);M.discs.push([...p,r,z*s*2.4]);po(p,r+6)}for(const z of[-1,1]){const p=pt(k,m+z*(r*2+34),30);if(dentro(p,26))M.bumps.push([...p,12]),po(p,18)}return 1},
+  sal:k=>{const m=med(k);for(const b of[-104,54]){const p=pt(k,m,b);if(!dentro(p,24))return 0;M.tramps.push(p);po(p,24);lagoa(k,-k.A-4,k.B+4,b+34,b+100)}return 1},
+  mon:k=>{for(const[b,h]of[[-96,34],[0,-30],[96,34]])M.hills.push([...pt(k,med(k),b),120,54,h,Math.abs(k.v[1])>.8?0:Math.abs(k.v[1])<.2?Math.PI/2:Math.PI/4*(k.v[0]*k.v[1]>0?-1:1)]);ocupa(k,-k.A,k.B,0,120);return 1},
+  // a auga parte o campo: polo lado estreito hai aspas; polo ancho, pinos
+  bif:k=>{const m=med(k),w=an(k)/2,z=sg(),n=18,x=m+z*18,p=[];for(let j=0;j<n;j++){const a=j/n*TAU;p.push(pt(k,x+Math.cos(a)*(w-150)*(1+.1*Math.sin(a*3)),Math.sin(a)*205))}M.lakes.push({p});for(let b=-160;b<=160;b+=40)ocupa(k,x-w+150,x+w-150,b,24);const e=(z>0?k.B:-k.A),q=(e+x+z*(w-150))/2;M.blades.push([...pt(k,q,0),52,2.5]);po(pt(k,q,0),58);const g=((z>0?-k.A:k.B)+x-z*(w-150))/2;for(const[a,b]of[[-34,-90],[34,-90],[0,-20],[-34,50],[34,50]]){const c=pt(k,g+a,b);if(dentro(c,30))M.bumps.push([...c,12]),po(c,18)}M.gems.push(pt(k,q,-120));return 1},
+  lat:k=>{const m=med(k);let n=0;for(const[a,b]of[[0,-52],[-31,0],[31,0],[-62,52],[0,52],[62,52]]){const p=pt(k,m+a,b);if(dentro(p,36)){M.moles.push([...p,17]);po(p,20);n++}}return n>3},
+  bar:k=>{const w=an(k)/2,f=R();[-200,-70,60,190].forEach((b,j)=>{const c=pt(k,med(k),b);let a=w-30;while(a>50&&!(dentro(pt(k,med(k)-a,b),22)&&dentro(pt(k,med(k)+a,b),22)))a-=6;if(a<60)return;const z=sg()*(R()*50),l=pt(k,-k.A-6,b+62),r=pt(k,k.B+6,b+62);M.gards.push([...c,k.u[0],k.u[1],a,4.2,f+j*.25]);if(j<3)M.walls.push([l,pt(k,med(k)+z-46-(j%2?60:-60),b+62)],[pt(k,med(k)+z+46-(j%2?60:-60),b+62),r])});for(let b=-200;b<260;b+=60)ocupa(k,-k.A,k.B,b,34);return 1},
+  ima:k=>{const m=med(k),w=an(k)/2,z=sg();for(const[a,b]of[[z,-46],[-z,46]]){const p=pt(k,m+a*(w-40),b);if(!dentro(p,20))return 0;M.mags.push([...p,135,R()<.5?560:-600]);po(p,32)}return 1},
+  por:k=>{const w=an(k);if(w<100)return 0;const m=med(k);muro(k,m,40);M.ports.push([...pt(k,m-34,0),...pt(k,m+34,0),2.5+R()*.8,R()]);po(pt(k,m,0),44);return 1},
+  pin3:k=>{const m=med(k);let n=0;for(const[a,b]of[[-36,-30],[36,-30],[0,26]]){const p=pt(k,m+a,b);if(dentro(p,26))M.bumps.push([...p,12]),po(p,18),n++}return n>1}}};
+// arredor do burato
+function feiraF(f,{M,R,hole,at,occ,O,edge}){const g=R()*TAU;if(f==='pista'){const r=118,n=12,L=[[]];for(let j=0;j<=n;j++){const a=g+j/n*TAU,c=j%4===0;if(c){if(j)L.at(-1).push(at(r,a-.3));L.push([at(r,a+.3)]);if(j<n)M.ports.push([...at(r,a-.24),...at(r,a+.24),3.3,j/12])}else L.at(-1).push(at(r,a))}M.walls.push(...L.filter(q=>q.length>1));occ.push([...hole,r+26]);for(let j=0;j<3;j++){const p=at(212,g+(j+.5)/3*TAU);if(inP(O,...p)&&edge(...p)>40)M.gards.push([...p,-Math.sin(g+(j+.5)/3*TAU),Math.cos(g+(j+.5)/3*TAU),56,2.8+j*.3,R()]),occ.push([...p,70])}}
+  if(f==='foxo'){const w=at=>at,A=[],r0=50,r1=78;for(let j=0;j<=14;j++)A.push(at(r1,g+.5+j/14*(TAU-1)));for(let j=14;j>=0;j--)A.push(at(r0,g+.5+j/14*(TAU-1)));M.lakes.push({p:A});occ.push([...hole,96])}
+  if(f==='sand')M.sand.push([hole[0]-70,hole[1]+20,40,40,4],[hole[0]+70,hole[1]+20,40,40,6])}

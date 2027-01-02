@@ -3,8 +3,8 @@
    (nada queda solto no medio do campo). Cada mundo ten as súas pezas favoritas. sg=9 na definición indica que o campo é destes; mx = dificultade (0-4). */
 const PEZ=[['rampla','tubo','pinos','mole'],['muino','cinta','foso','garda'],['foso','garda','muino','mole'],['foso','garda','mole','chicane'],['garda','pinos','chicane','rampla'],['tubo','cinta','garda','pinos'],['pinos','muino','cinta','garda'],['garda','tubo','muino','mole'],['disco','mole','foso','pinos'],['disco','muino','garda','tubo'],['porta','foso','garda','mole'],['porta','pinos','tubo','rampla'],['canon','foso','garda','pinos'],['canon','garda','pinos','mole'],['iman','cinta','muino','mole'],['canon','porta','garda','tubo'],['canon','disco','pinos','cinta'],['garda','foso','muino','mole'],['iman','porta','tubo','rampla'],['foso','garda','mole','pinos']],
  RESTO=['chicane','pinos','foso','muino','garda','mole','rampla'];
-function trazo(seed,th,o,df){
-  const R=rng(seed*7919+13),T=OUT[o],hole=T.h[R()*T.h.length|0],O=T.o,M={th,sd:seed,nv:1,...WG[th],tee:T.t,hole,out:O,lakes:[],sand:[],walls:[],rocks:[],springs:[],hedges:[],gems:[],blades:[],slopes:[],tramps:[],tubes:[],bumps:[],gards:[],planks:[],moles:[],discs:[],ports:[],cans:[],mags:[],hills:[]};
+function trazo(seed,th,o,df,rec){
+  const R=rng(seed*7919+13),T=rec?recT(o,seed&1):OUT[o],hole=T.h[R()*T.h.length|0],O=T.o,M={th,sd:seed,nv:1,...WG[th],tee:T.t,hole,out:O,lakes:[],sand:[],walls:[],rocks:[],springs:[],hedges:[],gems:[],blades:[],slopes:[],tramps:[],tubes:[],bumps:[],gards:[],planks:[],moles:[],discs:[],ports:[],cans:[],mags:[],hills:[]};
   M.rg=(M.rg||400)*.86;
   const W=38,H2=56,cel=(x,y)=>clamp(x/20|0,0,W-1)+clamp(y/20|0,0,H2-1)*W,edge=(x,y)=>{let m=1e9;for(let i=0;i<O.length;i++){const a=O[i],b=O[(i+1)%O.length];m=Math.min(m,hyp(...sd(x,y,{ax:a[0],ay:a[1],bx:b[0],by:b[1]})))}return m};
   // camiño máis curto, custando máis canto máis pegado ao bordo: vai polo medio do paso
@@ -47,14 +47,17 @@ function trazo(seed,th,o,df){
   const pinta=(b,w)=>{const t=[...M.walls,...M.hedges,...M.planks.map(q=>[q.a,q.b])].flatMap(tr);return(b<M.bumps.length||w<M.walls.length||M.lakes.length)&&M.bumps.some(p=>t.some(s=>ds(p,s)<26)||M.lakes.some(l=>inP(l.p,p[0],p[1])))};
   /* reparto: cortes separados ao longo do camiño; a primeira peza é a máis propia do mundo */
   const quer=[1,2,3,3,4][df],n=Math.max(1,Math.min(quer,Math.floor((LT-260)/185)+(LT>430?0:1))),fav=PEZ[th].slice(),us=new Set;let pos=0;M.pz=[];
-  for(let j=0;j<n;j++){const a=150,b=LT-130,paso=(b-a)/n;let ok=0;for(let q=0;q<26&&!ok;q++){const s=a+paso*(j+.5)+(R()-.5)*paso*.5,L=(q<14?fav:RESTO).filter(z=>!us.has(z)),z=L[j===0&&q<6&&df?R()*2|0:R()*L.length|0];if(!z)continue;const k=corte(s,z==='cinta');if(!k||pos&&s-pos<150)continue;
+  if(rec){M.rec=o;Object.assign(PZ,feira({M,R,O,df,pt,edge,occ,ocupa,muro,lagoa,hole}));
+    for(const[z,f,op]of REC[o].z){let ok=0;for(let q=0;q<10&&!ok;q++){const k=corte(LT*f+(R()-.5)*(8+q*4),z==='cin');if(!k)continue;const copia=JSON.stringify(M),oc=occ.length,nW=M.walls.length,nH=M.hedges.length,nB=M.bumps.length;if(PZ[z](k,op)&&(z==='bar'||!cruza(nW,nH))&&!(z!=='bif'&&pinta(nB,nW)))ok=1,M.pz.push(z);else{const c=JSON.parse(copia);for(const x in c)M[x]=c[x];occ.length=oc}}if(!ok)M.mal=1}
+    const at=(r,w)=>[par(hole[0]+Math.cos(w)*r),par(hole[1]+Math.sin(w)*r)];if(REC[o].f)feiraF(REC[o].f,{M,R,hole,at,occ,O,edge})}
+  else for(let j=0;j<n;j++){const a=150,b=LT-130,paso=(b-a)/n;let ok=0;for(let q=0;q<26&&!ok;q++){const s=a+paso*(j+.5)+(R()-.5)*paso*.5,L=(q<14?fav:RESTO).filter(z=>!us.has(z)),z=L[j===0&&q<6&&df?R()*2|0:R()*L.length|0];if(!z)continue;const k=corte(s,z==='cinta');if(!k||pos&&s-pos<150)continue;
      const copia=JSON.stringify(M),oc=occ.length;const nW=M.walls.length,nH=M.hedges.length,nB=M.bumps.length;if(PZ[z](k)&&!cruza(nW,nH)&&!pinta(nB,nW)){ok=1;us.add(z);pos=s;M.pz.push(z)}else{const c=JSON.parse(copia);for(const x in c)M[x]=c[x];occ.length=oc}}}
   /* arredor do burato, segundo a dificultade: búnker en medialúa ou arco de muro aberto por un lado */
-  {const a=en(LT-60),g=Math.round(Math.atan2(a[1]-hole[1],a[0]-hole[0])/(Math.PI/4))*Math.PI/4,at=(r,w)=>[par(hole[0]+Math.cos(w)*r),par(hole[1]+Math.sin(w)*r)],sg=R();
+  if(!rec){const a=en(LT-60),g=Math.round(Math.atan2(a[1]-hole[1],a[0]-hole[0])/(Math.PI/4))*Math.PI/4,at=(r,w)=>[par(hole[0]+Math.cos(w)*r),par(hole[1]+Math.sin(w)*r)],sg=R();
    if(df>1&&sg<.5){const s=R()<.5?1:-1,L=[-1.1,-.55,0,.55,1.1].map(w=>at(74,g+w+s*.35));if(L.every(q=>inP(O,...q)&&edge(...q)>12&&occ.slice(2).every(o=>hyp(o[0]-q[0],o[1]-q[1])>o[2]+14)))M.walls.push(L),L.forEach(q=>occ.push([...q,14]))}
    else if(df>0&&sg<.85)for(const w of sg<.68?[.9,-.9]:[0]){const q=at(98,g+w);if(inP(O,...q)&&edge(...q)>46&&occ.slice(2).every(o=>hyp(o[0]-q[0],o[1]-q[1])>o[2]+48))M.sand.push([...q,46,34,R()*9|0]),occ.push([...q,46])}}
   // comodíns fóra da liña recta: hai que ir por eles
   for(let j=0,k=M.gems.length;k<2&&j<400;j++){const x=par(70+R()*620),y=par(90+R()*940);if(hyp(x-T.t[0],y-T.t[1])>170&&libre(x,y,16)){M.gems.push([x,y]);occ.push([x,y,16]);k++}}
   // relevo só onde queda sitio de verdade, entre obstáculos
-  {const z=R();if(z<.28)M.hills.push([...hole,92,80,18+R()*8|0,0]);else if(z<.45)M.hills.push([...hole,100,86,-(18+R()*8)|0,0]);let k=0;const m=1+(R()<.7)+(R()<.4);for(let j=0;j<500&&k<m;j++){const x=80+R()*600|0,y=100+R()*900|0,q=R();if(!libre(x,y,j<250?60:40)||M.hills.some(h=>hyp(h[0]-x,h[1]-y)<170))continue;M.hills.push(q<.5?[x,y,90+R()*34|0,80+R()*28|0,30+R()*14|0,0]:q<.8?[x,y,90+R()*32|0,78+R()*26|0,-(28+R()*10)|0,0]:[x,y,140+R()*36|0,58+R()*12|0,28+R()*10|0,(R()*4|0)*Math.PI/4]);k++}}
+  if(!M.hills.length){const z=rec?1:R();if(z<.28)M.hills.push([...hole,92,80,18+R()*8|0,0]);else if(z<.45)M.hills.push([...hole,100,86,-(18+R()*8)|0,0]);let k=0;const m=1+(R()<.7)+(R()<.4);for(let j=0;j<500&&k<m;j++){const x=80+R()*600|0,y=100+R()*900|0,q=R();if(!libre(x,y,j<250?60:40)||M.hills.some(h=>hyp(h[0]-x,h[1]-y)<170))continue;M.hills.push(q<.5?[x,y,90+R()*34|0,80+R()*28|0,30+R()*14|0,0]:q<.8?[x,y,90+R()*32|0,78+R()*26|0,-(28+R()*10)|0,0]:[x,y,140+R()*36|0,58+R()*12|0,28+R()*10|0,(R()*4|0)*Math.PI/4]);k++}}
   return M}

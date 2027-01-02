@@ -25,6 +25,7 @@ Modos: partida de 3, 6 ou 9 campos (con persoas ou coa máquina), 500 mapas en 8
 | `src/xogo.js` | Física, xerador de campos, máquina, debuxo, sons, textos e pantallas |
 | `src/mundos.js`, `src/mundos2.js`, `src/mundos3.js` | Mundos do 5 ao 8, do 9 ao 12 e do 13 ao 20, coa súa decoración |
 | `src/campos.js` | Trazados: camiño da saída ao burato e obstáculos completos que cortan o paso |
+| `src/verbena.js` | Verbena: 25 atraccións feitas á man (silueta, mecánica e nome de cada unha); na definición levan `peza` = 8 e `contorno` = número de atracción |
 | `src/pezas.js`, `src/pezas2.js`, `src/pezas3.js` | Debuxo das pezas con tema de cada mundo e das pasarelas |
 | `src/solo.js` | 500 mapas e reto do día |
 | `src/musica.js`, `musica/*.mp3` | Música de fondo: tres cancións por mundo (`0`, `0b`, `0c`… ata `19c`) e `M` para o menú |
